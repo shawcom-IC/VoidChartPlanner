@@ -1,0 +1,688 @@
+{
+  "generated_at": "2026-12-04T10:51:45.270Z",
+  "source": "https://tlidb.com/cn/Void_Chart",
+  "dir": "data/node-icons",
+  "count": 136,
+  "icons": {
+    "UI_TalentPoint_Round_Monster_04_128.webp": {
+      "file": "UI_TalentPoint_Round_Monster_04_128.webp",
+      "bytes": 15338,
+      "sha256": "ef90d68e11b5479dbde305c6ff39936f33a2853544092cbedc99ae464146f2d3"
+    },
+    "UI_TalentPoint_Round_Beacon_01_128.webp": {
+      "file": "UI_TalentPoint_Round_Beacon_01_128.webp",
+      "bytes": 9614,
+      "sha256": "b151c3397b150cc73d1aeac47e047b21e3730a65bfb44d1a957c267f0ccf3812"
+    },
+    "UI_TalentPoint_Round_Basic_02_128.webp": {
+      "file": "UI_TalentPoint_Round_Basic_02_128.webp",
+      "bytes": 11368,
+      "sha256": "de17485d8816f8ee483904ba150dfb12598b9423c5eefa63c5cb9866b729774d"
+    },
+    "UI_TalentPoint_Round_Monster_03_128.webp": {
+      "file": "UI_TalentPoint_Round_Monster_03_128.webp",
+      "bytes": 12172,
+      "sha256": "18c7a0c4c0d45171eb9bdb24dc16bf27a6dfe3ae6ed5eeb9160811d3ba5d71f7"
+    },
+    "UI_TalentPoint_Round_Currency_07_128.webp": {
+      "file": "UI_TalentPoint_Round_Currency_07_128.webp",
+      "bytes": 7616,
+      "sha256": "6cdf7a479eb9d7ce07053e522b48c773d3f67fa8e9b9e041ae2a170290c7abeb"
+    },
+    "UI_TalentPoint_Round_Currency_06_128.webp": {
+      "file": "UI_TalentPoint_Round_Currency_06_128.webp",
+      "bytes": 8808,
+      "sha256": "bfe787542e8d099f53bfb47f4872c689473af0cad115d3066c2f88c4ae9a2378"
+    },
+    "UI_TalentPoint_Round_SecretBox_01_128.webp": {
+      "file": "UI_TalentPoint_Round_SecretBox_01_128.webp",
+      "bytes": 11262,
+      "sha256": "b3eaa7d5fbf7e7ce19d71a29e7d0a6a8bf438f1266d8d00cd7fedd90e0576c6f"
+    },
+    "UI_TalentPoint_Round_Basic_01_128.webp": {
+      "file": "UI_TalentPoint_Round_Basic_01_128.webp",
+      "bytes": 11106,
+      "sha256": "f0d45013db4b937843f796ede0f66f0d0f0fedb84b8aa29f8e3f5a74992f431b"
+    },
+    "UI_TalentPoint_Round_GameplayGoH_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayGoH_01_128.webp",
+      "bytes": 6510,
+      "sha256": "673d4145e20bff3dc718f25cb17d1d99731b4ddcefe55b73fb431409908ac07a"
+    },
+    "UI_TalentPoint_Round_GameplayGoM_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayGoM_01_128.webp",
+      "bytes": 8452,
+      "sha256": "2f9e96a99b5319d2a190e892f80f7c33d2118cbe1153d96940b75295006580c5"
+    },
+    "UI_TalentPoint_Round_Gear_20_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_20_128.webp",
+      "bytes": 15048,
+      "sha256": "02b3f8fcff28b9071fd3c7ea5086825f7a76a4c2afe59f6ef37bc5f0715e5930"
+    },
+    "UI_TalentPoint_Round_Basic_03_128.webp": {
+      "file": "UI_TalentPoint_Round_Basic_03_128.webp",
+      "bytes": 13372,
+      "sha256": "9af33963f2f12a5105ef003c76a8e22bff9d53cdcab12ba50317521769c272d2"
+    },
+    "UI_TalentPoint_Round_Monster_01_128.webp": {
+      "file": "UI_TalentPoint_Round_Monster_01_128.webp",
+      "bytes": 10446,
+      "sha256": "9eb630c29d23baa637a31659a003548fb04aeea8a680a534f05cd150193011af"
+    },
+    "UI_TalentPoint_Round_GameplayCorrosion_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCorrosion_02_128.webp",
+      "bytes": 10564,
+      "sha256": "04293068ff24cfe2560a60327a1b3cb5f1b8025fee1a99edd26547283c779b7b"
+    },
+    "UI_TalentPoint_Round_Gear_03_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_03_128.webp",
+      "bytes": 12224,
+      "sha256": "ed3d7c7fb3561e93e34840425262c1fd6c346d62d502fbf9ae8c360d019d83c5"
+    },
+    "UI_TalentPoint_Round_Gear_06_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_06_128.webp",
+      "bytes": 8470,
+      "sha256": "a6e6e5bcd595e86f494dcb87e39311ae5b6ae511071d9f5a8882954fb2092d90"
+    },
+    "UI_TalentPoint_Round_GameplayCorrosion_07_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCorrosion_07_128.webp",
+      "bytes": 9204,
+      "sha256": "55f193fe523fe3dce621c6088243e4b0de67e3389e63bb5acc824395dcb045ba"
+    },
+    "UI_TalentPoint_Round_GameplayBlackSail_08_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayBlackSail_08_128.webp",
+      "bytes": 7400,
+      "sha256": "d8e6f0e01d0415d5efc8836cd5828d6be231faacd30b6e135e3a7cd4d6418b78"
+    },
+    "UI_TalentPoint_Round_GameplayCube_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCube_01_128.webp",
+      "bytes": 10594,
+      "sha256": "f9e18bfbb8b97b414eefa1480977cf8b5c069dc738d1ce7ed752439e0cbc0b72"
+    },
+    "UI_TalentPoint_Round_GameplayEternal_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayEternal_02_128.webp",
+      "bytes": 8440,
+      "sha256": "41ac6e3e33c0d2e2e0fb4effe8e6aa0b42ffa3fd957d6cf81a48d24e7b7460d0"
+    },
+    "UI_TalentPoint_Round_GameplayEternal_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayEternal_04_128.webp",
+      "bytes": 7246,
+      "sha256": "de91ee6d9b20ffd88a68351299aaf1583fa497d2fa5b927ccb08598e043e1acb"
+    },
+    "UI_TalentPoint_Round_GameplayEternal_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayEternal_05_128.webp",
+      "bytes": 6108,
+      "sha256": "a7e769f0239db407dc5e5865addfe332324c1aceba37e6766778a94218a9f26a"
+    },
+    "UI_TalentPoint_Round_GameplayTwinightmare_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTwinightmare_04_128.webp",
+      "bytes": 8874,
+      "sha256": "f715c8675e11ccbbcbe6a126333a97036f8a53eb7262e934c776b170b5ab6ffb"
+    },
+    "UI_TalentPoint_Round_GameplayMist_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayMist_02_128.webp",
+      "bytes": 7638,
+      "sha256": "d00bc58826240574c65bf933753f002ba512ed2ce5c1f9aa455217ac07401702"
+    },
+    "UI_TalentPoint_Round_GameplayDoll_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayDoll_05_128.webp",
+      "bytes": 11522,
+      "sha256": "ad0ed1902979a373060f31aef42e654c8c37a5ae700d5c0b3dfdb5f9a77a4c69"
+    },
+    "UI_TalentPoint_Round_GameplayFrozenCanvas_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayFrozenCanvas_02_128.webp",
+      "bytes": 9482,
+      "sha256": "60f7b9016bc22c72974de6334cfe878780be079b177c1971b2cc2e814d35ad4c"
+    },
+    "UI_TalentPoint_Round_GameplayFrozenCanvas_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayFrozenCanvas_03_128.webp",
+      "bytes": 10900,
+      "sha256": "8658526099834b0251dfcf29843ec29c26a7dc5cc9a67e97dc8ea12aea458da7"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_01_128.webp",
+      "bytes": 16056,
+      "sha256": "8d46fb7bcf8ef1192b40b95185ff8913b072bf3a86b2aaaf69b1fa56142679ee"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_02_128.webp",
+      "bytes": 13466,
+      "sha256": "109377779babc14c746c7c4d0247322bb9d2e222409746e2e7cf51a31c532a4e"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_09_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_09_128.webp",
+      "bytes": 7066,
+      "sha256": "5111d5694ca8dc5e89e56cee1f4bf4d368acb6e4f4a407deeec4a506d481a4e7"
+    },
+    "UI_TalentPoint_Round_GameplayOverrealm_08_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOverrealm_08_128.webp",
+      "bytes": 9002,
+      "sha256": "48d8bf4645b0539f283f3e29030d076292ec1310ac8c63647f46876a48c84f22"
+    },
+    "UI_TalentPoint_Round_GameplayAncientDevice_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAncientDevice_01_128.webp",
+      "bytes": 10044,
+      "sha256": "a3e7d16315b35270d8c95f11d9da6a8266dff497e769c8eeb09e7f4c55850415"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_02_128.webp",
+      "bytes": 8594,
+      "sha256": "074217b05c03bcc3837996ec46381fd8e1c4c949fb1182c814764065d0f0f4d5"
+    },
+    "UI_TalentPoint_Round_Mystic_03_128.webp": {
+      "file": "UI_TalentPoint_Round_Mystic_03_128.webp",
+      "bytes": 11562,
+      "sha256": "1c3485574d5bf82a814622983ff27861d5f5a2c2357229181ad59cd39b9fe476"
+    },
+    "UI_TalentPoint_Round_Mystic_01_128.webp": {
+      "file": "UI_TalentPoint_Round_Mystic_01_128.webp",
+      "bytes": 9516,
+      "sha256": "61360934e3efd7a13f294235a01f3338b0a77cf14eb11ede190e27cdea300bbf"
+    },
+    "UI_TalentPoint_Round_Basic_06_128.webp": {
+      "file": "UI_TalentPoint_Round_Basic_06_128.webp",
+      "bytes": 10622,
+      "sha256": "2a6e02d421ac3387675c56e76231c60784132ac8f9134e53219198bdf6ceff01"
+    },
+    "UI_TalentPoint_Round_Compass_08_128.webp": {
+      "file": "UI_TalentPoint_Round_Compass_08_128.webp",
+      "bytes": 14960,
+      "sha256": "4d6a57ac91c742e5ee3d0f2889f53fd96e1f68f040fea98b585ff2f648449b37"
+    },
+    "UI_TalentPoint_Round_Compass_07_128.webp": {
+      "file": "UI_TalentPoint_Round_Compass_07_128.webp",
+      "bytes": 11726,
+      "sha256": "9b35dbbd2904f55088b26f8141a8918c7f2539c9d43c99f88f3c46bcd20d6d22"
+    },
+    "UI_TalentPoint_Round_Skill_01_128.webp": {
+      "file": "UI_TalentPoint_Round_Skill_01_128.webp",
+      "bytes": 13108,
+      "sha256": "22e82d46771281fd772bc81e5a9d0eac5c96d4a66f04044dcd0af79a1cd9e48c"
+    },
+    "UI_TalentPoint_Round_Gear_01_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_01_128.webp",
+      "bytes": 9720,
+      "sha256": "4b1ece265e90d084365b6cab0906bf3517c2a12ea6cfb46692b86060ed0476b0"
+    },
+    "UI_TalentPoint_Round_Gear_05_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_05_128.webp",
+      "bytes": 7274,
+      "sha256": "fb96019d87a705ec178f23d9051eaec66151178c009d560fc8613105f5e55f3f"
+    },
+    "UI_TalentPoint_Round_Gear_19_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_19_128.webp",
+      "bytes": 10108,
+      "sha256": "511d072518163fd47da39d85205ee99c3d0e167d75c62eb30728cd38a74532b5"
+    },
+    "UI_TalentPoint_Round_Blueprint_01_128.webp": {
+      "file": "UI_TalentPoint_Round_Blueprint_01_128.webp",
+      "bytes": 9142,
+      "sha256": "4f287cda020dc7c471b9154b0e454b55253edf7dc549d5cc804a79bfca161e41"
+    },
+    "UI_TalentPoint_Round_Compass_06_128.webp": {
+      "file": "UI_TalentPoint_Round_Compass_06_128.webp",
+      "bytes": 9772,
+      "sha256": "8f392c7fd05e232fd63126f82503e1cc2baee1ef2dd3a5eea7bd34fefc7e3079"
+    },
+    "UI_TalentPoint_Round_Memory_01_128.webp": {
+      "file": "UI_TalentPoint_Round_Memory_01_128.webp",
+      "bytes": 11356,
+      "sha256": "f3ae88e12948e9fe86c0d983a1b8e0896854eb40c48e5c4c19689ab7ba3729d4"
+    },
+    "UI_TalentPoint_Round_Monster_02_128.webp": {
+      "file": "UI_TalentPoint_Round_Monster_02_128.webp",
+      "bytes": 11952,
+      "sha256": "a32358457598cf99bd8c78a96c2b101c704d49df21d8ab88fdbb777d32ed511b"
+    },
+    "UI_TalentPoint_Round_Gear_02_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_02_128.webp",
+      "bytes": 9760,
+      "sha256": "341e505478aff817b85d9e313aa24de01baee5d838110d1c9d85b583b2550d4e"
+    },
+    "UI_TalentPoint_Round_GameplayGoW_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayGoW_01_128.webp",
+      "bytes": 9928,
+      "sha256": "602a39bdd02315d5566505df3657ef1b01bdf47b061c342caa2d835979f3d153"
+    },
+    "UI_TalentPoint_Round_GameplayGoS_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayGoS_01_128.webp",
+      "bytes": 8150,
+      "sha256": "db1630549450319c820fc10e66dee9f6b3b4993c06bc025a62eec4cf94197462"
+    },
+    "UI_TalentPoint_Round_GameplayCorrosion_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCorrosion_01_128.webp",
+      "bytes": 10456,
+      "sha256": "529258b586787768f557d66bbcb60e4263f4b7adbb257eaa226969240a99ad85"
+    },
+    "UI_TalentPoint_Round_GameplayBlackSail_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayBlackSail_01_128.webp",
+      "bytes": 9312,
+      "sha256": "5b07b2aecbb6f8ac2497d410a1d5b983ec9c408571c400da21d5e19131170031"
+    },
+    "UI_TalentPoint_Round_GameplayEternal_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayEternal_01_128.webp",
+      "bytes": 7686,
+      "sha256": "2322570060100f1b87fb79487d58dc4b49397367d35b7b4579fa4213051ca631"
+    },
+    "UI_TalentPoint_Round_GameplayTwinightmare_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTwinightmare_01_128.webp",
+      "bytes": 9680,
+      "sha256": "79db252aa1b3910a37b699dafd750de74aae38a2a3cf1a02f827eb415eecfd81"
+    },
+    "UI_TalentPoint_Round_GameplayMist_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayMist_01_128.webp",
+      "bytes": 7310,
+      "sha256": "17f674eda068e1942f456acea9f0f2fc79b3868888f0836deca93bde87183222"
+    },
+    "UI_TalentPoint_Round_GameplayFrozenCanvas_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayFrozenCanvas_01_128.webp",
+      "bytes": 12556,
+      "sha256": "3465280280d00ad939264ba02249b726563c75d07098b1499e2b7bf386d58de8"
+    },
+    "UI_TalentPoint_Round_GameplayTycoon_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTycoon_01_128.webp",
+      "bytes": 9490,
+      "sha256": "38239fb9ec51cc34d87f7a4b934cc7c4a3e2eec1254699b4cf26449a4a991774"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_01_128.webp",
+      "bytes": 8636,
+      "sha256": "f251a7aa5b122b83262a0589346278cd6581041bb1e2c57fe237f064ba5cc71c"
+    },
+    "UI_TalentPoint_Round_GameplayOverrealm_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOverrealm_01_128.webp",
+      "bytes": 11326,
+      "sha256": "e327cd9938989a91402c49c915e03cd9dd67e5be824eccead8011af150fd3e2e"
+    },
+    "UI_TalentPoint_Round_GameplayVorax_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayVorax_01_128.webp",
+      "bytes": 7038,
+      "sha256": "51cb512c4015b2d8f30b0fbb1fae2ef79dd1cf8f14e0152209bc6412128f31e1"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_01_128.webp",
+      "bytes": 11430,
+      "sha256": "68f0f1d495abd12ab94a0f9b27d4b97163542a5d00bf7ef395c3d483d47bf434"
+    },
+    "UI_TalentPoint_Round_GameplayAfterlight_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAfterlight_01_128.webp",
+      "bytes": 8962,
+      "sha256": "bd00cd7ca6de91aa1dbf8d8efb08eda87b1299de9d4ba3ecea150d532629da01"
+    },
+    "UI_TalentPoint_Round_Currency_08_128.webp": {
+      "file": "UI_TalentPoint_Round_Currency_08_128.webp",
+      "bytes": 6444,
+      "sha256": "b115f067d8ebca8eaa281783418ba8ca9657feffa26e9eaa35f8ec1a619d4a8e"
+    },
+    "UI_TalentPoint_Round_Mystic_04_128.webp": {
+      "file": "UI_TalentPoint_Round_Mystic_04_128.webp",
+      "bytes": 7832,
+      "sha256": "429dda5ef872710a80c4fc6b24f3136913a37c0b7627d334d19d629510b94cb4"
+    },
+    "UI_TalentPoint_Round_Mystic_02_128.webp": {
+      "file": "UI_TalentPoint_Round_Mystic_02_128.webp",
+      "bytes": 10114,
+      "sha256": "aa495f68e6d06bbd19d4cabc093356ee4a120eebbe4197a577c424761e857a7d"
+    },
+    "UI_TalentPoint_Round_Currency_09_128.webp": {
+      "file": "UI_TalentPoint_Round_Currency_09_128.webp",
+      "bytes": 7956,
+      "sha256": "58a55cc7c3efe60e349cc9842f03ec5f2491f4873dcd1a2fa3453ca0ecae2901"
+    },
+    "UI_TalentPoint_Round_Currency_10_128.webp": {
+      "file": "UI_TalentPoint_Round_Currency_10_128.webp",
+      "bytes": 7404,
+      "sha256": "2763b20b1590eab7ac568d674b12dd1b412bec7d0b92629868b7e41cab15bc59"
+    },
+    "UI_TalentPoint_Round_Mystic_05_128.webp": {
+      "file": "UI_TalentPoint_Round_Mystic_05_128.webp",
+      "bytes": 10174,
+      "sha256": "7ab42e60c0750af6c61aaf8fe9c5730ec9d5bff43dad2ff666d07f2d1a33ffac"
+    },
+    "UI_TalentPoint_Round_Basic_05_128.webp": {
+      "file": "UI_TalentPoint_Round_Basic_05_128.webp",
+      "bytes": 13780,
+      "sha256": "06f69ea3d680b7e6ba3542dfd63a9a0218e592d3b933782a666dff84ad1f136e"
+    },
+    "UI_TalentPoint_Round_Currency_04_128.webp": {
+      "file": "UI_TalentPoint_Round_Currency_04_128.webp",
+      "bytes": 7708,
+      "sha256": "fddaa4b7775535fe34069d83ed42b787bdde98eb06ac0944181935caad65ca22"
+    },
+    "UI_TalentPoint_Round_Gear_14_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_14_128.webp",
+      "bytes": 10918,
+      "sha256": "de185c045e4830c055293f54cc6c393e699ea14b0fb8ddb3dcf55c7913856f86"
+    },
+    "UI_TalentPoint_Round_Gear_21_128.webp": {
+      "file": "UI_TalentPoint_Round_Gear_21_128.webp",
+      "bytes": 9894,
+      "sha256": "3d349f1c926b47395a205f48275a4b3c491cf492002f882d9198df7f69114ced"
+    },
+    "UI_TalentPoint_Round_GameplayCorrosion_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCorrosion_03_128.webp",
+      "bytes": 8190,
+      "sha256": "45dfc483b2fd8a74e6a95722579a7ce848ed4767e97ccccfff008ec246dfc42b"
+    },
+    "UI_TalentPoint_Round_GameplayCorrosion_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCorrosion_04_128.webp",
+      "bytes": 8124,
+      "sha256": "0cae17536d05ffb32a2ae936042f6c61a5b783965bcbe1f1773f7991a029c257"
+    },
+    "UI_TalentPoint_Round_GameplayCorrosion_06_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCorrosion_06_128.webp",
+      "bytes": 7872,
+      "sha256": "219ecd44b9d06f8ff867ca5d9fb2ffcd6dd1a9609fd6260d6ed3e64e57495b9c"
+    },
+    "UI_TalentPoint_Round_GameplayCorrosion_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCorrosion_05_128.webp",
+      "bytes": 6886,
+      "sha256": "5a566db810b8a6ddb63037286df449e5597ed0e6d2ffebf1468c6db9f71c15d4"
+    },
+    "UI_TalentPoint_Round_GameplayBlackSail_09_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayBlackSail_09_128.webp",
+      "bytes": 7316,
+      "sha256": "4f7c14c7f22cad4a131139627e0ce14c7e30a43c72762786871c0ee12cad8685"
+    },
+    "UI_TalentPoint_Round_GameplayBlackSail_07_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayBlackSail_07_128.webp",
+      "bytes": 7406,
+      "sha256": "ead709c947e2720f227f7e78707ad56e91ac0de41b1067f104f56920df16b48b"
+    },
+    "UI_TalentPoint_Round_GameplayCube_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCube_03_128.webp",
+      "bytes": 9872,
+      "sha256": "f212babed565e73d3b292a6e9d9de25d89d8bbe3dfd2cf3385d8b238897d8375"
+    },
+    "UI_TalentPoint_Round_GameplayCube_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCube_02_128.webp",
+      "bytes": 4818,
+      "sha256": "bc816c35344ca9181dd036413b76d5f5a5ddf35397c05cfb73fcf20c1cded81e"
+    },
+    "UI_TalentPoint_Round_GameplayCube_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCube_05_128.webp",
+      "bytes": 9352,
+      "sha256": "544487c4333817a741f89f9bf914b9965bda4b66335ffb8341e865f67d5902f5"
+    },
+    "UI_TalentPoint_Round_GameplayEternal_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayEternal_03_128.webp",
+      "bytes": 6398,
+      "sha256": "2a1f3ac889869cf503f8949deeab05bf18398f9a60d29b35fcae60360f362747"
+    },
+    "UI_TalentPoint_Round_GameplayTwinightmare_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTwinightmare_02_128.webp",
+      "bytes": 10666,
+      "sha256": "2d3a829ad0d7e28a54708d58c4df2ee99462615c71dbf7d1643c27c2d6135712"
+    },
+    "UI_TalentPoint_Round_GameplayDoll_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayDoll_01_128.webp",
+      "bytes": 10710,
+      "sha256": "fcc68adeb61eaad2e831d7c89875da7e9b73d43a207699ea673907d8350dfa9f"
+    },
+    "UI_TalentPoint_Round_GameplayDoll_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayDoll_04_128.webp",
+      "bytes": 10516,
+      "sha256": "a3b4c0230998861cf5bf9bc9b49625ac6c6127c82e8ce2bb13d08eaa5ce29eb3"
+    },
+    "UI_TalentPoint_Round_GameplayDoll_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayDoll_03_128.webp",
+      "bytes": 10792,
+      "sha256": "c800f7c73c223d3a0d1eb2c576ebd6331c0ff095423b57261a93d018b64421be"
+    },
+    "UI_TalentPoint_Round_Beacon_06_128.webp": {
+      "file": "UI_TalentPoint_Round_Beacon_06_128.webp",
+      "bytes": 11062,
+      "sha256": "949ce756d28012f928410bce10d6dbcc8177c8fcf70807ddca7087fd4c2c2497"
+    },
+    "UI_TalentPoint_Round_Beacon_02_128.webp": {
+      "file": "UI_TalentPoint_Round_Beacon_02_128.webp",
+      "bytes": 8594,
+      "sha256": "808756bf2465ecf21f2134860c8350ffc4b3abed64df161bb59cffa055b87815"
+    },
+    "UI_TalentPoint_Round_Beacon_03_128.webp": {
+      "file": "UI_TalentPoint_Round_Beacon_03_128.webp",
+      "bytes": 9824,
+      "sha256": "c42e048534c4476d79b112db4e5eb14fc2746462e1cf04ed9b7adb29586cd009"
+    },
+    "UI_TalentPoint_Round_Beacon_04_128.webp": {
+      "file": "UI_TalentPoint_Round_Beacon_04_128.webp",
+      "bytes": 9746,
+      "sha256": "b18c9be6c8df1f65424efad9035e67467fc8c6350a55e7e2572e6b868df27f62"
+    },
+    "UI_TalentPoint_Round_Beacon_05_128.webp": {
+      "file": "UI_TalentPoint_Round_Beacon_05_128.webp",
+      "bytes": 8758,
+      "sha256": "6065ff0f4f6bf2a3c6dca17fc7650bbbe0918f95c2c95b2862936845525840eb"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_07_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_07_128.webp",
+      "bytes": 12766,
+      "sha256": "1f22bd391cf049bb9511831cd8e545eb8058f65252772167ac919c25ef94fcf7"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_04_128.webp",
+      "bytes": 11688,
+      "sha256": "4df8ffead662192d2a9a92bf5996a6448ae069b6e49678035806369850f7b800"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_09_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_09_128.webp",
+      "bytes": 12090,
+      "sha256": "e06d9881a518f6551ec84cb30e8918ed92f79d62119f1425debd6d0b024ed59b"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_10_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_10_128.webp",
+      "bytes": 12244,
+      "sha256": "4f06f8a8405962bebf5eb5d680396a2bbaf552b55f6ef966a55356da027be8b3"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_05_128.webp",
+      "bytes": 11580,
+      "sha256": "40a89307b6e2495c13ba9a196c71d59bde710a81aa9456303555c8039dbd8864"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_06_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_06_128.webp",
+      "bytes": 12944,
+      "sha256": "548c58302ef95819bfc9d5ae5db1e1e545c059592ccada4095bae1a72ebf7b32"
+    },
+    "UI_TalentPoint_Round_GameplayTaro_08_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTaro_08_128.webp",
+      "bytes": 12462,
+      "sha256": "8a0e909c045559ff25315ab7c3ff8b8ec276de039d815b88e00679ad36627966"
+    },
+    "UI_TalentPoint_Round_GameplayTycoon_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayTycoon_02_128.webp",
+      "bytes": 13676,
+      "sha256": "e37ee236fa83b9180849307cc629a4035ed6434717739e41c7e372ddda904d59"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_10_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_10_128.webp",
+      "bytes": 8076,
+      "sha256": "bba20f392172cf376d6a4d02000d6de076bfd6bc7f19d5158c823ec494ef182c"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_08_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_08_128.webp",
+      "bytes": 7162,
+      "sha256": "5c641597abf2766181e785b6a76eaa968cd73faa36c37ba227c3b0c5f496ca59"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_07_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_07_128.webp",
+      "bytes": 10470,
+      "sha256": "b0b1195e642c859308bf8adfb59cd9cca3ca68ecef0c250559d93ef287711323"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_02_128.webp",
+      "bytes": 12250,
+      "sha256": "c3f5abdea8e305c28100030ace060b41021659b2a35683efaf1013e4fa05da65"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_03_128.webp",
+      "bytes": 12552,
+      "sha256": "57fa4407bf8000ac150b63f6318174a554e01421ad9401bcd21f2ce76ce1eaa0"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_04_128.webp",
+      "bytes": 12654,
+      "sha256": "844b8920ad17a6ed3aef42eb3db08350de3c600099a9eae8c09b6d7efa7f155f"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_05_128.webp",
+      "bytes": 12600,
+      "sha256": "1fffc7622e04b51a22da479245b144b4afc9b7f6c3c24ac1b47f5b2d1786f1b9"
+    },
+    "UI_TalentPoint_Round_GameplayOutlaw_06_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOutlaw_06_128.webp",
+      "bytes": 12812,
+      "sha256": "aec805b840b4c7032df7faa4293a45ef7d5f4c381918e6d1114bdce09fa27998"
+    },
+    "UI_TalentPoint_Round_GameplayCage_01_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayCage_01_128.webp",
+      "bytes": 12302,
+      "sha256": "678df896c7407ffb764c779eb8fbd62e83e725a53872f231c7c0a9f6ee102029"
+    },
+    "UI_TalentPoint_Round_Currency_11_128.webp": {
+      "file": "UI_TalentPoint_Round_Currency_11_128.webp",
+      "bytes": 6886,
+      "sha256": "6de75ed3115dee783a38000c0063f19a67cddac66256fad56e373446964d1b8b"
+    },
+    "UI_TalentPoint_Round_GameplayOverrealm_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOverrealm_02_128.webp",
+      "bytes": 10512,
+      "sha256": "f148cc6a9a9c7b580f0167ad8639e45566860392f2d8b84d1bb88a18a9d0960d"
+    },
+    "UI_TalentPoint_Round_GameplayOverrealm_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOverrealm_03_128.webp",
+      "bytes": 10100,
+      "sha256": "7182852e9cedbe7eef9b8ef442bf6c7aa099aa832f008eb69d372709139b6bbb"
+    },
+    "UI_TalentPoint_Round_GameplayOverrealm_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOverrealm_04_128.webp",
+      "bytes": 8684,
+      "sha256": "0080dc78f71c5dba69bb74488f300c94b8d7748a24369e3bb6b1f13119f1613c"
+    },
+    "UI_TalentPoint_Round_GameplayOverrealm_06_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOverrealm_06_128.webp",
+      "bytes": 8970,
+      "sha256": "6956c51b09e6bd75542a6abbd68c2babad0ce4024bbd22b95f8b5316670bb187"
+    },
+    "UI_TalentPoint_Round_GameplayOverrealm_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayOverrealm_05_128.webp",
+      "bytes": 10166,
+      "sha256": "e58fb98bdcd16cd7750aeb069b978051581362033922b04301c731a9e2255db0"
+    },
+    "UI_TalentPoint_Round_GameplayVorax_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayVorax_02_128.webp",
+      "bytes": 10352,
+      "sha256": "3b320d6ec1fbf8c773f9e9ac853cfe01c627bf57710299647c73fda8a450c183"
+    },
+    "UI_TalentPoint_Round_GameplayAncientDevice_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAncientDevice_04_128.webp",
+      "bytes": 6660,
+      "sha256": "9aa7ed249c5a9ab956c46ad9d09300c19f6c780c212a26cc6f6d59cd31284d1e"
+    },
+    "UI_TalentPoint_Round_GameplayAncientDevice_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAncientDevice_03_128.webp",
+      "bytes": 7778,
+      "sha256": "360970c4d9c012dcdbb07f1ce226877295419e8ebe4a3e7578c8b3335d84d0ed"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_03_128.webp",
+      "bytes": 8714,
+      "sha256": "0e2f15a04366ee99fd587a7c639f4ea1182eb8a3ec8dfaed3ed79bbd5a4ce0e2"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_04_128.webp",
+      "bytes": 7310,
+      "sha256": "4728d73611fabc94411ecb0f60afb51458a8440d9564ed7a2546f248ff269726"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_06_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_06_128.webp",
+      "bytes": 10354,
+      "sha256": "73ef0cec1b6cc977189901a501e65015d054df17c3333fb2fbb5ac638afafa63"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_07_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_07_128.webp",
+      "bytes": 10546,
+      "sha256": "a31b6a353fe0fc365b9ebcc250868220e18097d0dc78f31abc318ce25fbf8043"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_08_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_08_128.webp",
+      "bytes": 9596,
+      "sha256": "6639b61918e43eedef883e655bf252928774f978bac67db5ebffd94763924ca4"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_12_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_12_128.webp",
+      "bytes": 9870,
+      "sha256": "9a730aad871241ece084ef9974af4db98a1d3792603e02809bcfaedc318cfd58"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_13_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_13_128.webp",
+      "bytes": 11324,
+      "sha256": "8fbe21c1c530060db0e8ec0dc63ad2e3c8832ae4d75312dc112a03bf7a7dc7c2"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_14_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_14_128.webp",
+      "bytes": 9922,
+      "sha256": "ae11118f2599e453191ec6c269692c853a0c9e958a38f87aa2b369a860563016"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_16_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_16_128.webp",
+      "bytes": 10434,
+      "sha256": "958a31390544419aef519deeff542da4948d6dbde2c93f7e2d192f6899ec8ae2"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_09_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_09_128.webp",
+      "bytes": 10206,
+      "sha256": "e86e930250911c2a771583574bb9943f337164d405879fb136711302d1e30e2d"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_15_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_15_128.webp",
+      "bytes": 10010,
+      "sha256": "5c8d2aaf0dcbacc269d7691119001f330430ce7743c7d1c4cad6e02ad36be296"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_11_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_11_128.webp",
+      "bytes": 10934,
+      "sha256": "c911e22a716405680f130d8f64e0189f925d1359af684c4bdfb9975df9bfe395"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_10_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_10_128.webp",
+      "bytes": 9448,
+      "sha256": "c48e2cdae03f93ca9daaf17ff9c40f80779c505eac55b9df98aa297d2e1df5ad"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_17_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_17_128.webp",
+      "bytes": 11122,
+      "sha256": "2a389ca7eb755231e645b48c774ce4d124748af50f7d0cf0d29eaea84a7cb6fa"
+    },
+    "UI_TalentPoint_Round_GameplayLunaria_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayLunaria_05_128.webp",
+      "bytes": 10428,
+      "sha256": "ddeef94c433c10186512606c3f7743798dff7441009402eab8d1a3e3fa69a2f7"
+    },
+    "UI_TalentPoint_Round_GameplayAfterlight_02_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAfterlight_02_128.webp",
+      "bytes": 9868,
+      "sha256": "cebe886f9cf1e899ab03d158ed188568854a647ee666f8e909a12546c6e9464f"
+    },
+    "UI_TalentPoint_Round_GameplayAfterlight_07_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAfterlight_07_128.webp",
+      "bytes": 8970,
+      "sha256": "57ef78a3e3f0d7159ef6d916c50c2932a60f2603ef78a63505bcf8f888172f47"
+    },
+    "UI_TalentPoint_Round_GameplayAfterlight_04_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAfterlight_04_128.webp",
+      "bytes": 5322,
+      "sha256": "6a2bbaddbba27853878216a0760c3eecb51bd96aa65c25c72ec666f2a9cbd0e1"
+    },
+    "UI_TalentPoint_Round_GameplayAfterlight_05_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAfterlight_05_128.webp",
+      "bytes": 5540,
+      "sha256": "296f221fba051efd8b5a00909bd08fe8609902e7332f2a5eb7fac6fb750716f7"
+    },
+    "UI_TalentPoint_Round_GameplayAfterlight_03_128.webp": {
+      "file": "UI_TalentPoint_Round_GameplayAfterlight_03_128.webp",
+      "bytes": 6000,
+      "sha256": "35f0d33e1295bfe53716745a04ab720c00719a320c8a5d372eae439d42aa06ee"
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "Gear_Talent_Constellation": {
+    "file": "Gear_Talent_Constellation.webp",
+    "bytes": 9760,
+    "sha256": "341e505478aff817b85d9e313aa24de01baee5d838110d1c9d85b583b2550d4e",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Round_Gear_02_128.webp",
+    "name_zh": "装备天赋星群"
+  },
+  "Legendary_Gear_Talent_Constellation": {
+    "file": "Legendary_Gear_Talent_Constellation.webp",
+    "bytes": 12224,
+    "sha256": "ed3d7c7fb3561e93e34840425262c1fd6c346d62d502fbf9ae8c360d019d83c5",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Round_Gear_03_128.webp",
+    "name_zh": "传奇装备天赋星群"
+  },
+  "Compass_Talent_Constellation": {
+    "file": "Compass_Talent_Constellation.webp",
+    "bytes": 9772,
+    "sha256": "8f392c7fd05e232fd63126f82503e1cc2baee1ef2dd3a5eea7bd34fefc7e3079",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Round_Compass_06_128.webp",
+    "name_zh": "罗盘天赋星群"
+  },
+  "Commodities_Talent_Constellation": {
+    "file": "Commodities_Talent_Constellation.webp",
+    "bytes": 11106,
+    "sha256": "f0d45013db4b937843f796ede0f66f0d0f0fedb84b8aa29f8e3f5a74992f431b",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Round_Basic_01_128.webp",
+    "name_zh": "通货天赋星群"
+  },
+  "War_Talent_Constellation": {
+    "file": "War_Talent_Constellation.webp",
+    "bytes": 8978,
+    "sha256": "a8dfddd3731fd13c58ee8afc04f54ae77e2da860b968d8eb18cee933ae05b94d",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayGoW_01_128.webp",
+    "name_zh": "征战天赋星群"
+  },
+  "Might_Talent_Constellation": {
+    "file": "Might_Talent_Constellation.webp",
+    "bytes": 8764,
+    "sha256": "90876ef7362b4b1cb716513d43f501ba81acf43aea96ddc1b0f022ac45e1e51b",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayGoS_01_128.webp",
+    "name_zh": "巨力天赋星群"
+  },
+  "Hunting_Talent_Constellation": {
+    "file": "Hunting_Talent_Constellation.webp",
+    "bytes": 6568,
+    "sha256": "ad72a4b187a537c6affe8671793e3c906ed6ba22baafe66eaa17a2cbebd6d33f",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayGoH_01_128.webp",
+    "name_zh": "狩猎天赋星群"
+  },
+  "Machine_Talent_Constellation": {
+    "file": "Machine_Talent_Constellation.webp",
+    "bytes": 7938,
+    "sha256": "33bec0e138922f6e5a526a5be1bace507935dab376935828d0e6fcaa1163b1fc",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayGoM_01_128.webp",
+    "name_zh": "机械天赋星群"
+  },
+  "Dark_Surge_Talent_Constellation": {
+    "file": "Dark_Surge_Talent_Constellation.webp",
+    "bytes": 11824,
+    "sha256": "7ae868b3b9464705fc8df915e072899d7de48196ef97537e866c0a6134cf2a54",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayCorrosion_01_128.webp",
+    "name_zh": "黑潮天赋星群"
+  },
+  "Blacksail_Talent_Constellation": {
+    "file": "Blacksail_Talent_Constellation.webp",
+    "bytes": 10570,
+    "sha256": "f2a874324b14bb66c19e082637a952bd73f3aeebfd30b1de23bc9556043a45c0",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayBlackSail_01_128.webp",
+    "name_zh": "黑帆天赋星群"
+  },
+  "Cube_Talent_Constellation": {
+    "file": "Cube_Talent_Constellation.webp",
+    "bytes": 9486,
+    "sha256": "3c269f8e76a59c3087252d0b51cb41ead2ba7dc2edcd7881075652b784034515",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayCube_01_128.webp",
+    "name_zh": "魔方天赋星群"
+  },
+  "Aeterna_Talent_Constellation": {
+    "file": "Aeterna_Talent_Constellation.webp",
+    "bytes": 9044,
+    "sha256": "de8d5bc0d35c0347e6a2a2007d5308f28bb4dad3f81998ee48d9d462c161997d",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayEternal_01_128.webp",
+    "name_zh": "迷城天赋星群"
+  },
+  "Nightmare_Talent_Constellation": {
+    "file": "Nightmare_Talent_Constellation.webp",
+    "bytes": 11742,
+    "sha256": "d6be03b8b3a4315d576290a13c7c12f86ddd8139ffa9027e95db54517a4fe5d6",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayTwinightmare_01_128.webp",
+    "name_zh": "梦魇天赋星群"
+  },
+  "Folklore_Talent_Constellation": {
+    "file": "Folklore_Talent_Constellation.webp",
+    "bytes": 7174,
+    "sha256": "e8e581c2548f47cead7cdfffbf232a371b2dd68c88ffac0430cdbed8d0739239",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayMist_01_128.webp",
+    "name_zh": "怪谈天赋星群"
+  },
+  "Clockwork_Ballet_Talent_Constellation": {
+    "file": "Clockwork_Ballet_Talent_Constellation.webp",
+    "bytes": 11512,
+    "sha256": "8eaf04556d3c55c4b05af21f017cf5d5a7b533756aedcf252dad574c2c4f9840",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayDoll_01_128.webp",
+    "name_zh": "玩偶天赋星群"
+  },
+  "Beacon_Talent_Constellation": {
+    "file": "Beacon_Talent_Constellation.webp",
+    "bytes": 9614,
+    "sha256": "b151c3397b150cc73d1aeac47e047b21e3730a65bfb44d1a957c267f0ccf3812",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Round_Beacon_01_128.webp",
+    "name_zh": "信标天赋星群"
+  },
+  "The_Frozen_Canvas_Talent_Constellation": {
+    "file": "The_Frozen_Canvas_Talent_Constellation.webp",
+    "bytes": 9086,
+    "sha256": "78cf4589126a66712db84ec7a0113f50a0a463d3596ea1ef57d57330e2bb5a55",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayFrozenCanvas_01_128.webp",
+    "name_zh": "画雪天赋星群"
+  },
+  "Arcana_Talent_Constellation": {
+    "file": "Arcana_Talent_Constellation.webp",
+    "bytes": 13738,
+    "sha256": "b00caae49b317f3607e657746111f1f2c2f69ca878248d1a402305e901554b92",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayTaro_01_128.webp",
+    "name_zh": "塔罗天赋星群"
+  },
+  "Sandlord_Talent_Constellation": {
+    "file": "Sandlord_Talent_Constellation.webp",
+    "bytes": 7534,
+    "sha256": "0f9d3bf5b69bfee385db74ee4681c7e00ff0a10b678c6c8ef0fda29db1845a1e",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayTycoon_01_128.webp",
+    "name_zh": "大亨天赋星群"
+  },
+  "Outlaw_Talent_Constellation": {
+    "file": "Outlaw_Talent_Constellation.webp",
+    "bytes": 8402,
+    "sha256": "ead2d1559e22ee1e78143ecef0abf6e252baaf0c403b9f31f65611121f48991f",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayOutlaw_01_128.webp",
+    "name_zh": "通缉天赋星群"
+  },
+  "Cage_Talent_Constellation": {
+    "file": "Cage_Talent_Constellation.webp",
+    "bytes": 12266,
+    "sha256": "44047f58bd301f476cc1a8ecf8e64fcd4e7883dbc3c8c7fa4b404254ae389f0d",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayCage_01_128.webp",
+    "name_zh": "囚笼天赋星群"
+  },
+  "Overrealm_Talent_Constellation": {
+    "file": "Overrealm_Talent_Constellation.webp",
+    "bytes": 10428,
+    "sha256": "2a33543b68ed9e7f770e170e18c9e8397f292640b0a930e33dcc87fe4e981616",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayOverrealm_01_128.webp",
+    "name_zh": "叠界天赋星群"
+  },
+  "Vorax_Talent_Constellation": {
+    "file": "Vorax_Talent_Constellation.webp",
+    "bytes": 7712,
+    "sha256": "0265633fa5fa6155d07c5c1c7607d65fc3ea76640e51d982d6c366a3919da90a",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayVorax_01_128.webp",
+    "name_zh": "渴瘾天赋星群"
+  },
+  "Creation_Talent_Constellation": {
+    "file": "Creation_Talent_Constellation.webp",
+    "bytes": 9994,
+    "sha256": "c4cc747ecc2400745b88adab0d2ea9e54326638ae803a14c2fa1b02d190c2713",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayAncientDevice_01_128.webp",
+    "name_zh": "造物天赋星群"
+  },
+  "Lunaria_Talent_Constellation": {
+    "file": "Lunaria_Talent_Constellation.webp",
+    "bytes": 12938,
+    "sha256": "21f7ca2c10f2a194181ddb3e0939ea09bd0f878cdb1f6d7321b56b515915c30f",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayLunaria_01_128.webp",
+    "name_zh": "明月天赋星群"
+  },
+  "Afterlight_Talent_Constellation": {
+    "file": "Afterlight_Talent_Constellation.webp",
+    "bytes": 7670,
+    "sha256": "035aeec7447013ce9c6d91212db766fab56200a7d534ad30c72b68981247b881",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Hexagon_GameplayAfterlight_01_128.webp",
+    "name_zh": "守夜天赋星群"
+  },
+  "Profound_Talent_Constellation": {
+    "file": "Profound_Talent_Constellation.webp",
+    "bytes": 9516,
+    "sha256": "61360934e3efd7a13f294235a01f3338b0a77cf14eb11ede190e27cdea300bbf",
+    "source": "https://cdn.tlidb.com/UI/Textures/Common/Icon/TalentPoint/128/UI_TalentPoint_Round_Mystic_01_128.webp",
+    "name_zh": "幽邃天赋星群"
+  }
+}

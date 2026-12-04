@@ -1,0 +1,12 @@
+{
+  "name": "voidchart-planner",
+  "version": "0.3.0",
+  "private": true,
+  "description": "虚空星图加点规划器（火炬之光：无限 SS14 · 非官方桌面工具 · 支持 tlidb 在线同步）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "voidchart-planner",
+  "license": "UNLICENSED"
+}

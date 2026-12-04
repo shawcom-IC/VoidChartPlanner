@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>虚空星图规划器 · 桌面版 v0.3.0（非官方）</title>
+  <meta name="description" content="火炬之光：无限 国服 SS14 虚空星图加点规划器桌面版：27 星群总览、单群 Canvas 图标与加点、星辰池 92 / 主星池 4 双池、R1–R7 规则校验与 tlidb 星图同步。默认离线可用，仅同步时由主进程访问 tlidb.com。非官方。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div class="brand-text">
+        <h1>虚空星图规划器 <span class="tag">桌面版 v0.3.0</span></h1>
+        <p>火炬之光：无限 · SS14「塔罗斯的困兽」· 数据集 <b id="dataset-version">—</b> · <b>非官方</b></p>
+      </div>
+    </div>
+    <div class="poolbar" id="poolbar">
+      <div class="pool pool-star">
+        <div class="pool-head"><span>星辰池</span><b id="star-text">0 / 92</b></div>
+        <div class="bar"><i id="star-fill"></i></div>
+        <div class="pool-sub" id="star-sub">92 点 · 普通节点各 1 点</div>
+      </div>
+      <div class="pool pool-prime">
+        <div class="pool-head"><span>主星池 <small>仅幽邃</small></span><b id="prime-text">0 / 4</b></div>
+        <div class="bar"><i id="prime-fill"></i></div>
+        <div class="pool-sub" id="prime-sub">4 点 · 主星节点各 1 点</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <label class="field-label" for="moment-select">当前时刻
+        <select id="moment-select"></select>
+      </label>
+      <button type="button" class="btn ghost" id="btn-sync" title="与火炬编年史 tlidb.com 在线同步星图结构与数值">⟳ 同步</button>
+      <button type="button" class="btn ghost" id="btn-rules" title="查看 R1–R7 规则与当前方案校验">规则自检</button>
+      <button type="button" class="btn ghost" id="btn-help" title="F1：快捷键与使用说明">快捷键 F1</button>
+      <button type="button" class="btn ghost" id="btn-perf" title="显示/隐藏性能面板">性能</button>
+    </div>
+  </header>
+
+  <div class="noticebar">
+    <span class="notice-dot" aria-hidden="true"></span>
+    <span id="disclaimer">非官方工具 · 数据来自 tlidb（SS14）· 仅用于离线加点规划</span>
+    <span class="notice-sep" aria-hidden="true"></span>
+    <span class="notice-extra">两池口径：星辰池 <b>92</b> / 主星池 <b>4</b>（主星节点只吃主星池）。方案文件保存在本程序目录下的 <code>Plan</code> 文件夹；默认离线可用，仅在点击「同步」或启动自动同步时由主进程访问 tlidb.com 获取最新数据（渲染层不联网）。</span>
+  </div>
+
+  <main>
+    <section class="view" id="overview">
+      <div class="planbar">
+        <label class="field-label" for="plan-select">方案
+          <select id="plan-select"></select>
+        </label>
+        <button type="button" class="btn" id="btn-new" title="Ctrl+N">新建</button>
+        <button type="button" class="btn" id="btn-rename">重命名</button>
+        <button type="button" class="btn" id="btn-clone">复制</button>
+        <button type="button" class="btn danger" id="btn-delete">删除</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" class="btn" id="btn-undo" title="Ctrl+Z">撤销</button>
+        <button type="button" class="btn" id="btn-redo" title="Ctrl+Shift+Z / Ctrl+Y">重做</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" class="btn accent" id="btn-save" title="Ctrl+S：保存当前方案（同名覆盖到 Plan 目录）">保存 Ctrl+S</button>
+        <button type="button" class="btn" id="btn-saveas" title="Ctrl+Shift+S：另存为">另存为</button>
+        <button type="button" class="btn" id="btn-open" title="Ctrl+O：打开 Plan 目录中的方案">打开</button>
+        <button type="button" class="btn" id="btn-export" title="Ctrl+E：导出 JSON 到自选位置">导出 JSON</button>
+        <button type="button" class="btn" id="btn-import">导入 JSON</button>
+        <span class="sep" aria-hidden="true"></span>
+        <label class="field-label search-label" for="search-input">搜索节点
+          <input type="search" id="search-input" placeholder="节点名 / 节点 id / 词条" autocomplete="off" spellcheck="false">
+        </label>
+        <span class="plan-meta" id="plan-meta">—</span>
+        <span class="plan-meta save-state" id="save-state">—</span>
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+
+      <div class="overview-head">
+        <div>
+          <h2>27 个天赋星群总览</h2>
+          <p>卡片显示游戏内星群图标、中文群名与「天赋 N」已加点数（没点也显示 0）；已用 / 可加 / 解锁时刻等明细见「切换为列表」。灰暗 = 当前时刻未解锁。点击卡片进入单群规划。</p>
+        </div>
+        <button type="button" class="btn ghost" id="btn-view-toggle">切换为列表</button>
+      </div>
+      <div class="group-grid" id="group-grid"></div>
+      <div class="group-table-wrap" id="group-table-wrap" hidden>
+        <table class="group-table">
+          <thead>
+            <tr><th>#</th><th>星群</th><th>解锁</th><th>已用 / 总数</th><th>节点</th><th>树边（cross）</th><th>max_depth</th><th></th></tr>
+          </thead>
+          <tbody id="group-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="group-view" hidden>
+      <div class="group-head">
+        <button type="button" class="btn" id="btn-back" title="Esc">← 返回总览</button>
+        <div class="group-title-wrap">
+          <h2 id="group-title">—</h2>
+          <p id="group-sub">—</p>
+        </div>
+        <div class="group-stats" id="group-stats">—</div>
+      </div>
+      <div class="chart-wrap" id="chart-wrap">
+        <canvas id="chart" aria-label="星群节点画布：单击加点，右键取消"></canvas>
+        <div class="chart-hud" id="group-hud">—</div>
+        <div class="legend" id="legend">
+          <span class="lg"><i class="lg-diamond"></i>起始</span>
+          <span class="lg"><i class="lg-dot small"></i>小型</span>
+          <span class="lg"><i class="lg-dot medium"></i>中型</span>
+          <span class="lg"><i class="lg-dot large"></i>大型</span>
+          <span class="lg"><i class="lg-star"></i>主星</span>
+          <span class="lg-sep" aria-hidden="true"></span>
+          <span class="lg"><i class="lg-state active"></i>已激活</span>
+          <span class="lg"><i class="lg-state available"></i>可加点</span>
+          <span class="lg"><i class="lg-state idle"></i>未相邻</span>
+        </div>
+        <div class="lock-banner" id="lock-banner" hidden></div>
+        <div class="tooltip" id="tooltip" hidden></div>
+        <div class="canvas-hint">滚轮缩放 0.12–4× · 拖拽平移 · 双击复位 · 悬停看效果 · 单击补链 · 再次单击 / 右键取消</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- 右下角固定小字：星图数据同步状态（点击可手动同步，hover 显示来源/计数/错误详情） -->
+  <div class="sync-corner never" id="sync-status" title="" role="button" tabindex="0" aria-live="polite">数据同步：—</div>
+
+  <dialog class="dialog" id="rules-dialog">
+    <form method="dialog" class="dialog-inner">
+      <h2>规则校验 R1–R7</h2>
+      <p class="muted">每条规则在触发时都会给出中文提示；下列文案即规则引擎（<code>renderer/js/rules.js</code>）实际输出模板。</p>
+      <div id="rules-list" class="rules-list"></div>
+      <h3>当前方案结构校验</h3>
+      <div id="rules-validate" class="rules-validate">—</div>
+      <menu class="dialog-actions"><button class="btn" value="close">关闭</button></menu>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="input-dialog">
+    <form method="dialog" class="dialog-inner" id="input-form">
+      <h2 id="input-title">输入</h2>
+      <label class="field-label wide"><span id="input-label">方案名</span>
+        <input type="text" id="input-value" maxlength="60" autocomplete="off">
+      </label>
+      <menu class="dialog-actions">
+        <button class="btn" value="cancel">取消</button>
+        <button class="btn accent" value="ok" id="input-ok">确定</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="confirm-dialog">
+    <form method="dialog" class="dialog-inner">
+      <h2 id="confirm-title">确认</h2>
+      <p id="confirm-text">—</p>
+      <menu class="dialog-actions">
+        <button class="btn" value="cancel">取消</button>
+        <button class="btn danger" value="ok">确定</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="open-dialog">
+    <form method="dialog" class="dialog-inner">
+      <h2>打开方案</h2>
+      <p class="muted">列出 <code>Plan</code> 目录中的方案文件（重新读盘，可载入外部修改）。</p>
+      <div id="open-list" class="open-list">—</div>
+      <menu class="dialog-actions">
+        <button class="btn" value="refresh" id="open-refresh">刷新列表</button>
+        <button class="btn" value="close">关闭</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="hotkeys-dialog">
+    <form method="dialog" class="dialog-inner">
+      <h2>快捷键与使用说明</h2>
+      <div class="hotkey-grid">
+        <span>Ctrl+S</span><span>保存当前方案（同名覆盖到 <code>Plan/&lt;方案名&gt;.json</code>）</span>
+        <span>Ctrl+Shift+S</span><span>另存为（新方案名，写入 Plan 目录）</span>
+        <span>Ctrl+O</span><span>打开 Plan 目录中的方案</span>
+        <span>Ctrl+N</span><span>新建方案</span>
+        <span>Ctrl+E</span><span>导出 JSON 到自选位置</span>
+        <span>Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y</span><span>撤销 / 重做（每方案独立历史，≥50 步）</span>
+        <span>F1</span><span>本帮助</span>
+        <span>滚轮 / 拖拽 / 双击</span><span>缩放（0.12–4×）/ 平移 / 复位视图</span>
+        <span>悬停节点</span><span>显示节点名、天赋效果（词条全文）与消耗，不需要点击；移开消失</span>
+        <span>左键 / 右键</span><span>单击任意节点：自动补齐最短路径并点亮（连接）；再次单击 / 右键取消（断开，可能触发 R5 级联）</span>
+        <span>Esc</span><span>返回 27 群总览</span>
+        <span>+ / - / 0</span><span>画布缩放 / 复位</span>
+      </div>
+      <p class="muted">默认离线可用：渲染层不联网、无外链资源；仅在点击「同步」或启动自动同步时由主进程访问 tlidb.com 获取最新星图数据。27 群图标与单群画布节点图标均为随包内置的游戏素材（非商业用途）。规则：星辰池 92 / 主星池 4，主星节点只吃主星池，30014 额外 25 星辰；无向邻接 BFS 从起始节点判连通。</p>
+      <menu class="dialog-actions"><button class="btn accent" value="close">知道了</button></menu>
+    </form>
+  </dialog>
+
+  <pre class="perf-panel" id="perf" hidden></pre>
+
+  <pre class="fatal" id="fatal" hidden></pre>
+
+  <!-- 经典脚本（非 ES module）：file:// 下 Chromium 禁止加载 module 脚本，v0.2.0「双击无反应」的根因。
+       依赖顺序：rules → render → store → main；模块间通过 window.VCP 命名空间挂载。 -->
+  <script defer src="./js/rules.js"></script>
+  <script defer src="./js/render.js"></script>
+  <script defer src="./js/store.js"></script>
+  <script defer src="./js/main.js"></script>
+</body>
+</html>
