@@ -43,6 +43,7 @@ function cacheEls() {
     'search-input', 'search-results', 'btn-view-toggle', 'group-grid', 'group-table-wrap',
     'group-table-body', 'btn-back', 'group-title', 'group-sub', 'group-stats', 'chart-wrap',
     'chart', 'group-hud', 'legend', 'lock-banner', 'tooltip', 'toasts', 'overview', 'group-view',
+    'btn-clear-talents', 'btn-clear-group', 'clear-dialog', 'clear-list',
     'rules-dialog', 'rules-list', 'rules-validate', 'input-dialog', 'input-title', 'input-label',
     'input-value', 'input-form', 'input-ok', 'confirm-dialog', 'confirm-title', 'confirm-text',
     'open-dialog', 'open-list', 'open-refresh', 'hotkeys-dialog', 'perf', 'fatal',
@@ -353,6 +354,7 @@ function updateOverviewState() {
       badge.classList.toggle('zero', used[i] === 0);
     }
   });
+  if (el.btnClearTalents) el.btnClearTalents.disabled = used.every((v) => v === 0);
   if (!el.groupTableWrap.hidden) buildGroupTable();
 }
 
@@ -414,6 +416,7 @@ function updateGroupView() {
   } else {
     el.lockBanner.hidden = true;
   }
+  if (el.btnClearGroup) el.btnClearGroup.disabled = used === 0;
   updateHud();
 }
 
@@ -534,6 +537,99 @@ function doRelease(node) {
   store.setAlloc(store.active, res.allocations);
   if (res.cascade.length) toast(res.message, 'warn', 'R5');
   else toast(res.message, 'ok', 'OK');
+}
+
+// ------------------------------------------------------------------ 清除星群天赋
+/** 清掉某个星群的全部已加点数（起始节点本来就不在 alloc 里）；返回清除的点数。 */
+function clearGroupTalentPoints(i) {
+  const remove = [];
+  const keep = [];
+  for (const id of alloc) {
+    const n = rules.nodeById(id);
+    if (n && n.c === i && n.type !== 'start') remove.push(id);
+    else keep.push(id);
+  }
+  if (!remove.length) return 0;
+  store.setAlloc(store.active, keep);
+  return remove.length;
+}
+
+function confirmClearGroup(i, n) {
+  const c = dataset.constellations[i];
+  return confirmDialog(
+    '清除星群天赋',
+    `确定清除「${escapeHtml(c.name_zh)}」的 <b>${n}</b> 个天赋点吗？<br><span class="muted">清除后可以按 Ctrl+Z 撤销。</span>`,
+    '清除',
+  );
+}
+
+function renderClearList() {
+  const { used } = groupCounts();
+  const rows = [];
+  used.forEach((n, i) => { if (n > 0) rows.push({ i, n }); });
+  el.clearList.innerHTML = '';
+  if (!rows.length) {
+    el.clearList.innerHTML = '<div class="search-empty">当前方案没有已加点的星群。</div>';
+    return false;
+  }
+  for (const { i, n } of rows) {
+    const c = dataset.constellations[i];
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'open-row clear-row';
+    row.innerHTML = `${c.icon ? `<img class="row-icon" src="../${escapeHtml(c.icon)}" alt="" loading="lazy">` : ''}<span class="cr-name">${escapeHtml(c.name_zh)}</span><span class="or-meta">${n} 点</span><span class="cr-action">清除</span>`;
+    row.addEventListener('click', async () => {
+      if (!(await confirmClearGroup(i, n))) return;
+      const cleared = clearGroupTalentPoints(i);
+      toast(`已清除「${c.name_zh}」的 ${cleared} 个天赋点`, 'ok', 'CLEAR');
+      renderClearList();
+      const now = groupCounts().used;
+      if (now.every((v) => v === 0)) el.clearDialog.close();
+    });
+    el.clearList.appendChild(row);
+  }
+  const total = rows.reduce((sum, r) => sum + r.n, 0);
+  const allRow = document.createElement('button');
+  allRow.type = 'button';
+  allRow.className = 'open-row clear-row clear-all';
+  allRow.innerHTML = `<span class="cr-name">全部星群</span><span class="or-meta">${rows.length} 个星群 · 共 ${total} 点</span><span class="cr-action">全部清除</span>`;
+  allRow.addEventListener('click', async () => {
+    if (!(await confirmClearAll(total, rows.length))) return;
+    store.setAlloc(store.active, []);
+    toast(`已清除全部星群共 ${total} 个天赋点`, 'ok', 'CLEAR');
+    el.clearDialog.close();
+  });
+  el.clearList.appendChild(allRow);
+  return true;
+}
+
+function confirmClearAll(total, groups) {
+  return confirmDialog(
+    '清除全部星群天赋',
+    `确定清除全部 <b>${groups}</b> 个星群、共 <b>${total}</b> 个天赋点吗？<br><span class="muted">清除后可以按 Ctrl+Z 撤销。</span>`,
+    '全部清除',
+  );
+}
+
+function openClearDialog() {
+  if (!renderClearList()) {
+    toast('当前方案还没有已加天赋点', 'info', 'CLEAR');
+    return;
+  }
+  openModal(el.clearDialog);
+}
+
+async function onClearGroupClick() {
+  if (currentGroup < 0) return;
+  const c = dataset.constellations[currentGroup];
+  const n = groupCounts().used[currentGroup] || 0;
+  if (!n) {
+    toast('本星群还没有已加天赋点', 'info', 'CLEAR');
+    return;
+  }
+  if (!(await confirmClearGroup(currentGroup, n))) return;
+  const cleared = clearGroupTalentPoints(currentGroup);
+  toast(`已清除「${c.name_zh}」的 ${cleared} 个天赋点`, 'ok', 'CLEAR');
 }
 
 /** 悬停：显示节点名 + 天赋效果 + 消耗，跟随鼠标；不加点、不弹按钮。 */
@@ -1196,6 +1292,8 @@ function bindEvents() {
 
   // 单群
   el.btnBack.addEventListener('click', closeGroup);
+  el.btnClearGroup.addEventListener('click', onClearGroupClick);
+  el.btnClearTalents.addEventListener('click', openClearDialog);
   // 拖拽平移从节点上开始时，别让悬停提示停在原地
   el.chart.addEventListener('pointerdown', () => {
     el.tooltip.hidden = true;

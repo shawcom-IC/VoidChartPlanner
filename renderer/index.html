@@ -80,7 +80,10 @@
           <h2>27 个天赋星群总览</h2>
           <p>卡片显示游戏内星群图标、中文群名与「天赋 N」已加点数（没点也显示 0）；已用 / 可加 / 解锁时刻等明细见「切换为列表」。灰暗 = 当前时刻未解锁。点击卡片进入单群规划。</p>
         </div>
-        <button type="button" class="btn ghost" id="btn-view-toggle">切换为列表</button>
+        <div class="overview-actions">
+          <button type="button" class="btn danger" id="btn-clear-talents" title="选择一个已加点的星群，清除它的全部天赋点">清除天赋…</button>
+          <button type="button" class="btn ghost" id="btn-view-toggle">切换为列表</button>
+        </div>
       </div>
       <div class="group-grid" id="group-grid"></div>
       <div class="group-table-wrap" id="group-table-wrap" hidden>
@@ -101,6 +104,7 @@
           <p id="group-sub">—</p>
         </div>
         <div class="group-stats" id="group-stats">—</div>
+        <button type="button" class="btn danger" id="btn-clear-group" title="清除本星群全部天赋点（可 Ctrl+Z 撤销）">清除本群天赋</button>
       </div>
       <div class="chart-wrap" id="chart-wrap">
         <canvas id="chart" aria-label="星群节点画布：单击加点，右键取消"></canvas>
@@ -160,6 +164,15 @@
         <button class="btn" value="cancel">取消</button>
         <button class="btn danger" value="ok">确定</button>
       </menu>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="clear-dialog">
+    <form method="dialog" class="dialog-inner">
+      <h2>清除星群天赋</h2>
+      <p class="muted">只列出当前方案里已加点的星群。选择要清除的那一个，清除前会再确认一次，清除后可 Ctrl+Z 撤销。</p>
+      <div id="clear-list" class="open-list"></div>
+      <menu class="dialog-actions"><button class="btn" value="close">关闭</button></menu>
     </form>
   </dialog>
 
