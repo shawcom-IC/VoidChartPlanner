@@ -421,8 +421,8 @@ main { flex: 1; min-height: 0; display: flex; }
 .lo-slot:hover { border-color: rgba(246, 196, 69, 0.55); background: rgba(246, 196, 69, 0.06); }
 .lo-slot.filled { border-style: solid; border-color: rgba(246, 196, 69, 0.38); }
 .lo-slot.q2.filled { border-color: rgba(96, 165, 250, 0.6); }
-.lo-slot.q3.filled { border-color: rgba(246, 196, 69, 0.65); }
-.lo-slot.q100.filled { border-color: rgba(192, 132, 252, 0.7); }
+.lo-slot.q3.filled { border-color: rgba(192, 132, 252, 0.7); }
+.lo-slot.q100.filled { border-color: rgba(246, 196, 69, 0.72); }
 .lo-slot-label { font-size: 10.5px; color: #8ea0c8; }
 .lo-slot-plus { font-size: 17px; color: #5d6c92; line-height: 1; }
 .lo-slot .lo-icon { width: 46px; height: 46px; object-fit: contain; border-radius: 8px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line-soft); }
@@ -463,12 +463,15 @@ main { flex: 1; min-height: 0; display: flex; }
 }
 .item-cell:hover { border-color: rgba(246, 196, 69, 0.55); background: rgba(246, 196, 69, 0.07); }
 .item-cell.q2 { border-left: 3px solid rgba(96, 165, 250, 0.85); }
-.item-cell.q3 { border-left: 3px solid rgba(246, 196, 69, 0.9); }
-.item-cell.q100 { border-left: 3px solid rgba(192, 132, 252, 0.95); }
+.item-cell.q3 { border-left: 3px solid rgba(192, 132, 252, 0.95); }
+.item-cell.q100 { border-left: 3px solid rgba(246, 196, 69, 0.95); }
 .item-cell.used { opacity: 0.42; cursor: not-allowed; }
 .item-cell .item-icon { width: 40px; height: 40px; flex: none; object-fit: contain; border-radius: 8px; background: rgba(0, 0, 0, 0.32); border: 1px solid var(--line-soft); }
 .item-cell .item-cell-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .item-cell .item-cell-tag { margin-left: auto; font-size: 11.5px; color: var(--muted); flex: none; }
+.item-cell.q2 .item-cell-tag { color: #9ccfff; }
+.item-cell.q3 .item-cell-tag { color: #c9a7ff; }
+.item-cell.q100 .item-cell-tag { color: #ffe2a0; }
 .item-tooltip {
   position: fixed; z-index: 90; max-width: 360px;
   padding: 8px 11px;
@@ -481,6 +484,9 @@ main { flex: 1; min-height: 0; display: flex; }
 }
 .item-tooltip h4 { margin: 0 0 3px; font-size: 13px; color: #fff; }
 .item-tooltip .it-rarity { font-size: 10.5px; color: var(--star); margin-bottom: 4px; }
+.item-tooltip .it-rarity.q2 { color: #9ccfff; }
+.item-tooltip .it-rarity.q3 { color: #c9a7ff; }
+.item-tooltip .it-rarity.q100 { color: #ffe2a0; }
 .item-tooltip .it-effects { white-space: pre-wrap; }
 .unload-pop {
   position: fixed; z-index: 95;

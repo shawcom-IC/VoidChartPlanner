@@ -488,7 +488,7 @@ function renderLoadout() {
 
 function showItemTooltip(item, ev) {
   if (!el.itemTooltip) return;
-  const rarity = item.rarity ? `<div class="it-rarity">${escapeHtml(item.rarity)}</div>` : '';
+  const rarity = item.rarity ? `<div class="it-rarity ${qualityClass(item.quality)}">${escapeHtml(item.rarity)}</div>` : '';
   const effects = item.effects && item.effects.length ? item.effects.join('\n') : '暂无词条文本';
   el.itemTooltip.innerHTML = `<h4>${escapeHtml(item.name)}</h4>${rarity}<div class="it-effects">${escapeHtml(effects)}</div>`;
   el.itemTooltip.hidden = false;
