@@ -459,7 +459,7 @@ for (const f of ['renderer/js/main.js', 'renderer/js/rules.js', 'renderer/js/ren
   check(`产物文件存在：${f}`, fs.existsSync(path.join(APP_DIR, f)));
 }
 const pkg = JSON.parse(readText(path.join(APP_DIR, 'package.json')));
-check('package.json 口径（name/version/main/start）', pkg.name === 'voidchart-planner' && pkg.version === '0.3.0' && pkg.main === 'main.js' && pkg.scripts.start === 'electron .', JSON.stringify(pkg));
+check('package.json 口径（name/version/main/start）', pkg.name === 'voidchart-planner' && pkg.version === '0.4.0' && pkg.main === 'main.js' && pkg.scripts.start === 'electron .', JSON.stringify(pkg));
 const electronMain = readText(path.join(APP_DIR, 'main.js'));
 const preloadJs = readText(path.join(APP_DIR, 'preload.js'));
 check('主进程含单实例锁', electronMain.includes('requestSingleInstanceLock'));

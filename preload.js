@@ -47,6 +47,17 @@ contextBridge.exposeInMainWorld('voidapi', {
     }
   },
 
+  /** 异界物品数据（罗盘/星盘/探针，静态内置，图标为内嵌 data URL） */
+  loadItems: async () => {
+    try {
+      const res = await ipcRenderer.invoke('items:load');
+      if (!res || typeof res !== 'object') return { ok: false, error: '物品数据响应异常' };
+      return res;
+    } catch (err) {
+      return { ok: false, error: `读取物品数据失败：${(err && err.message) || err}` };
+    }
+  },
+
   /** 查询同步状态（SyncStatus，字段见契约 §4） */
   syncStatus: () => ipcRenderer.invoke('sync:status'),
 

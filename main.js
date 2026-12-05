@@ -597,6 +597,16 @@ function registerIpc() {
     }
   });
 
+  // 异界物品静态数据（罗盘/星盘/探针，图标已内嵌 base64；与在线同步数据集相互独立）
+  ipcMain.handle('items:load', async () => {
+    try {
+      const text = await fsp.readFile(path.join(APP_ROOT, 'data', 'items.json'), 'utf8');
+      return { ok: true, text };
+    } catch (err) {
+      return { ok: false, error: `读取物品数据失败：${(err && err.message) || err}` };
+    }
+  });
+
   // 同步状态查询（契约 §4 SyncStatus，字段齐全稳定）
   ipcMain.handle('sync:status', () => buildSyncStatus());
 

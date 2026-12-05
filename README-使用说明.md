@@ -1,4 +1,4 @@
-# 虚空星图规划器 · 桌面版 v0.3.0（Windows 便携版）
+# 虚空星图规划器 · 桌面版 v0.4.0（Windows 便携版）
 
 《火炬之光：无限》国服 **SS14「塔罗斯的困兽」** 虚空星图加点规划器 —— Windows 桌面小工具（Electron 45.6.1 便携版，无需安装、不写注册表）。v0.3.0 起支持 **单群画布游戏内节点图标** 与 **火炬编年史（tlidb.com）星图在线同步**（顶栏「⟳ 同步」按钮 + 每次启动自动同步一次，窗口角落小字显示同步时间）。
 
@@ -17,7 +17,7 @@ voidchart-planner/
 │  │  ├─ resources/app/                  ← 应用源码（package.json / main.js / preload.js / renderer/ / data/）
 │  │  ├─ resources/…、locales/、*.dll、*.pak、*.bin、*.dat   ← Electron 完整运行时
 │  │  └─ Plan/                           ← 首次启动自动创建：方案文件目录
-│  └─ 虚空星图规划器-v0.3.0-win64.zip     ← 解压后同上（整个文件夹解压，勿只拷 exe）
+│  └─ 虚空星图规划器-v0.4.0-win64.zip     ← 解压后同上（整个文件夹解压，勿只拷 exe）
 └─ app/                                  ← 源码工程（开发/构建入口）
 ```
 
@@ -71,11 +71,14 @@ v0.2.0 曾出现「双击 exe 选『仍要运行』后完全没有反应」。v0
 - **单群节点图标（v0.3 新增，核心改进）**：27 个星群画布中的**每个节点**都画出游戏内圆形图标（`data/node-icons/*.webp`，起始节点为星群图标），不再是空白几何点；已激活金色发光、可加点虚线浅蓝环、未相邻压暗、未解锁更暗，悬停/选中高亮环保持不变，可读性显著提升。
 - **星图在线同步（v0.3 新增）**：顶栏「⟳ 同步」按钮 + **每次启动自动同步一次**（后台跑，不阻塞启动）；从 tlidb 抓取索引页与 27 个星群页，解析出星群结构（节点坐标/连线/类型）、两池数值与全部词条，校验通过后写入本机缓存并在下次启动优先使用；窗口**右下角小字**实时显示「数据同步：YYYY-MM-DD HH:mm · 已是最新 / 发现更新 / 失败（上次成功 …）」，点击角落文字也可触发同步。同步发现差异时：若当前没有改动就自动刷新生效，否则提示「重启后生效」；网络失败保留上次可用数据，不阻断规划。
 - **27 群总览**：卡片使用**游戏内星群图标**（`app/data/icons/<slug>.webp`，六边形图标，随安装包内置）+ 中文群名 + 右侧「天赋 N」计数（该星群已加点数，**没点也显示 0**，一屏可看完 27 个）；「切换为列表」可看每群的已用 / 总数、可加点数、解锁时刻与主星池标记。灰暗 = 当前时刻未解锁，点击卡片进入单群画布。
+- **异界配置（罗盘 / 探针 / 星盘）**：总览右侧竖排 **1 个探针格 + 4 个罗盘格**。点击空格子打开选择器：探针按「幽邃 / 深空」分两页；罗盘一级标签「罗盘 / 星盘」，罗盘再按稀有度分「魔法 / 精英 / 稀有」，星盘平铺（12 个）。图标与词条均来自 tlidb 游戏素材（内嵌在 `app/data/items.json`，共 79 罗盘 + 12 星盘 + 15 探针）。**同一物品不能重复放**；点击已填格子出「卸下」按钮，点击即卸下、无二次确认；悬停格子可看物品词条。配置会写入当前方案、切换方案时恢复，可用 `Ctrl+Z` 撤销。
 - **单群画布**：滚轮缩放 **0.12–4×**、拖拽平移、双击复位、`+/-/0` 键缩放；**鼠标在节点上停留即显示天赋效果**（紧凑提示：节点名 + 消耗 + 词条全文，跟随鼠标，不需要点击），移开自动消失。
 - **单击一键补链（本版新增）**：单击任意未激活节点，会沿无向邻接图自动补齐「已激活区域 → 该节点」的**最短路径**，长支线（例如远处的大点）一次点亮；相邻节点仍然只加 1 个。点数不够时**整条链原子失败**（一个点都没加，提示还差多少）。
 - **加点 / 取消**：左键点亮（连接）；再次左键或右键取消该节点（断开，可能按 R5 级联取消下游）。起始节点 0 点入口、不可取消。单击补链后会短暂金色流光约 0.7 秒，标出刚连上的整条链。
 - **一键清除天赋**：单群画布右上角「清除本群天赋」一键清空该星群的全部加点；总览右上角「清除天赋…」弹出列表，只列出**当前有加点的星群**（例如巨力 / 迷城 / 塔罗），选哪个清哪个；列表底部还有「**全部星群**」一行，可一次清光所有已加点星群（会再次确认，仍然只占一步撤销）。每次清除前都会弹出确认，`Ctrl+Z` 可恢复。
 - **悬停看效果**：鼠标停留任意节点即显示该天赋的词条全文与消耗（跟随鼠标的紧凑提示，无按钮、不判可否加点）；v0.2 的悬停「一键加点 / 移除」按钮与路径预览已移除，一键加点的规则能力保留在 `window.__app.quickAdd/quickRemove` 调试 API 中。
+- **方案备注**：方案栏「备注」按钮打开弹窗，可写最多 500 字备注，保存到方案 JSON 的 `note` 字段；有备注时按钮高亮。
+- **可刷难度（多选）**：方案栏「可刷」提供 K7 / K8 / U8 / 白深空 / 红深空 五个勾选，多选后写入方案，方便标记这套策略能刷哪些难度。
 - **双池计数**：顶部实时显示 星辰池 `N/92`、主星池 `N/4`；主星节点只扣主星池；节点 30014 额外扣 25 星辰。
 - **规则校验 R1–R7**（规则引擎 `renderer/js/rules.js`，中文提示）：
   - R1 相邻性：只能点亮与已激活节点相连的节点；星群是**带环图**，连通性用**无向邻接 BFS 从起始节点**判定（不是只沿 parent 链）。
@@ -125,6 +128,8 @@ v0.2.0 曾出现「双击 exe 选『仍要运行』后完全没有反应」。v0
   "nodes": [10301, 10313, 10320],
   "pools": { "star": 92, "prime": 4 },
   "moment": "deep",
+  "loadout": { "probe": "Flourishing_Deep_Space_Probe", "compass": ["Novel_Compass", null, null, null] },
+  "diffs": ["K8", "白深空"],
   "createdAt": "2026-12-04T03:00:00.000Z",
   "updatedAt": "2026-12-04T03:05:00.000Z",
   "note": "示例：通货星群（起始节点 10300）往下的 3 个相邻小节点"
@@ -134,6 +139,8 @@ v0.2.0 曾出现「双击 exe 选『仍要运行』后完全没有反应」。v0
 > 上例节点 id 均真实存在：`10300` 是通货天赋星群起始节点（默认激活、不写进 `nodes`），`10301` / `10313` / `10320` 都与它相邻，可连续点亮。把上面的内容存成 `Plan/我的方案.json` 后，用 `Ctrl+O` 打开即会出现在方案列表里。
 
 - `nodes` 为已加点节点 id（不含起始节点，起始节点默认激活）；`pools` 是两池上限口径快照；`moment` 为当前时刻（`1`–`8` 或 `"deep"`）。
+- `loadout` 为异界配置：`probe` 是探针物品 slug，`compass` 是 4 个罗盘 / 星盘槽（未放为 `null`）；同一物品不可重复。旧方案没有该字段时按全空处理，保存后自动补齐。
+- `diffs` 为可刷难度多选，取值 `K7` / `K8` / `U8` / `白深空` / `红深空`，固定顺序保存；`note` 为方案备注（≤500 字）。旧方案缺省为空。
 - 兼容导入原型浏览器版的 `alloc` 字段；导入时校验 R6/R1，未知节点直接拒绝，不连通节点自动剪除并提示。
 - **写入边界**：主进程只允许读写 `Plan` 目录，方案名净化（禁止 `\/:*?"<>|`、控制字符、`..`、绝对路径、尾部点/空格，限 60 字），`path.resolve` 后再校验目录，越界直接拒绝。导出/导入是用户显式在系统对话框选位。
 - 损坏的方案文件不会阻断启动：启动时登记并提示，其余方案照常可用。
@@ -145,7 +152,7 @@ v0.2.0 曾出现「双击 exe 选『仍要运行』后完全没有反应」。v0
 | 项 | 实现 |
 | --- | --- |
 | 渲染进程 | `sandbox: true`、`contextIsolation: true`、`nodeIntegration: false`，无 Node/fs 能力 |
-| IPC | preload 白名单：`app:info`、`dataset:load`、`plans:list`、`plan:save/delete/rename/export/import`、`app:quit`；渲染进程拿不到任意路径读写 |
+| IPC | preload 白名单：`app:info`、`dataset:load`、`items:load`、`plans:list`、`plan:save/delete/rename/export/import`、`app:quit`；渲染进程拿不到任意路径读写 |
 | 网络 | `session.setPermissionRequestHandler` / `setPermissionCheckHandler` 一律 `false`；`webRequest.onBeforeRequest` 取消渲染会话所有 `http: https: ws: wss:` |
 | 同步联网（v0.3） | 仅**主进程同步模块**用 Node `fetch` 访问 `https://tlidb.com/cn/Void_Chart` + 27 个星群页（28 页，并发 4–6、25s 超时 + 1 次重试）；渲染层 CSP `connect-src 'none'` 不变，session 层拦截照旧，渲染层拿不到联网能力 |
 | 权限 | 摄像头/麦克风/通知/剪贴板等全部拒绝 |
@@ -175,7 +182,7 @@ robocopy app dist\VoidChartPlanner-win32-x64\resources\app /E /XD Plan   # data/
 Copy-Item app\诊断.bat dist\VoidChartPlanner-win32-x64\诊断.bat              # 启动诊断脚本（与 exe 同级）
 New-Item -ItemType Directory dist\VoidChartPlanner-win32-x64\Plan -Force   # 预置空 Plan 目录
 Remove-Item dist\VoidChartPlanner-win32-x64\resources\default_app.asar
-Compress-Archive -Path dist\VoidChartPlanner-win32-x64 -DestinationPath dist\虚空星图规划器-v0.3.0-win64.zip -CompressionLevel Optimal
+Compress-Archive -Path dist\VoidChartPlanner-win32-x64 -DestinationPath dist\虚空星图规划器-v0.4.0-win64.zip -CompressionLevel Optimal
 ```
 
 > 若构建机无法联网抓 tlidb 页面，可先用 `app/tools/tlidb-sync-cli.mjs --live` 抓一次并保存页面快照，再离线用 `--fixtures` 校验；节点图标已随包内置，不需要联网。
@@ -188,7 +195,7 @@ Compress-Archive -Path dist\VoidChartPlanner-win32-x64 -DestinationPath dist\虚
 
 ## 8. 自动化验证
 
-分三层，互不依赖（v0.3.0 构建机实测：**197 / 38 / 49 全部通过，退出码均为 0**）：
+分三层，互不依赖（v0.4.0 构建机实测：**197 / 38 / 49 全部通过，退出码均为 0**）：
 
 **① 逻辑层（纯 Node，无需 GUI / Electron 运行时，任何环境都可跑）**
 
@@ -250,9 +257,9 @@ node app/tools/desktop-verify.mjs --attach 9342   # 或连接已启动实例（�
 3. **深空=全部解锁**：默认时刻为「深空（全部解锁）」，方便先规划；想按真实进度看锁定状态请在顶部切换「时刻 1–8」。
 4. **规模上限与版本更新**：1569 节点 / 27 群为 SS14 数据；后续数据变化可点顶栏「同步」在线更新（或按 §7 重建内置数据集）。同步采用严格校验（27 群、逐群节点数、树连通、双池口径），源站若发生结构性改版会拒绝落盘并保留旧数据。
 5. **方案文件明文 JSON**：便于手工检查/备份；不含签名，导入会做 R6/R1 校验，但无法证明方案由本工具生成。
-6. **体积**：便携版目录约 **360 MB**（其中改名的 `虚空星图规划器.exe` 250,806,784 B + Electron 运行时），zip 包约 **152 MB**；v0.3.0 相比上一版增加 136 个节点图标 webp（约 1.3 MB）与同步模块。这是 Electron 便携版的常态，无法进一步裁剪而不破坏运行时。
+6. **体积**：便携版目录约 **360 MB**（其中改名的 `虚空星图规划器.exe` 250,806,784 B + Electron 运行时），zip 包约 **152 MB**；v0.4.0 相比上一版增加 136 个节点图标 webp（约 1.3 MB）与同步模块。这是 Electron 便携版的常态，无法进一步裁剪而不破坏运行时。
 7. 快捷键在应用内生效（已禁用菜单栏），不支持系统级全局热键。
-8. **GUI 自动验证**：v0.3.0 在构建会话中用 CDP 实测通过——`desktop-verify.mjs` 连接真实 Electron 进程完成 27 个星群的逐个截图与断言（本环境走 `--attach <port>` 连接已启动实例；普通桌面环境可直接运行由脚本自己拉起 exe）。若真机双击后无反应，请按 §1.1 运行 `诊断.bat` 并把 `启动日志.txt` + `electron-stderr.log` 发回。
+8. **GUI 自动验证**：v0.4.0 在构建会话中用 CDP 实测通过——`desktop-verify.mjs` 连接真实 Electron 进程完成 27 个星群的逐个截图与断言（本环境走 `--attach <port>` 连接已启动实例；普通桌面环境可直接运行由脚本自己拉起 exe）。若真机双击后无反应，请按 §1.1 运行 `诊断.bat` 并把 `启动日志.txt` + `electron-stderr.log` 发回。
 9. **图标为游戏内素材**：27 个星群图标 + 136 个节点图标取自游戏内 UI 素材/星群页，仅作本地识别用途（非商业、随版本内置、运行期不联网）；若版权方有异议，可删 `app/data/icons/`、`app/data/node-icons/` 后重跑构建脚本，界面会自动回退为几何占位，不影响加点功能。
 10. **同步依赖源站可用性**：自动同步与手动同步都需要能访问 `tlidb.com`；网络不通时功能完全不受影响（沿用内置/上次缓存数据），角落显示「失败（上次成功 …）」。若想强制回到内置数据，删除 `%APPDATA%\voidchart-planner\sync\` 目录后重启即可。
 11. **同步缓存优先于内置数据**：启动时若存在通过校验的同步缓存，会优先使用（`#dataset-version` 会标「已同步 <时间>」）；这保证你能用到最新结构，但也意味着内置数据更新后需等一次成功同步才会切换口径。
@@ -263,7 +270,7 @@ node app/tools/desktop-verify.mjs --attach 9342   # 或连接已启动实例（�
 
 | 路径 | 说明 |
 | --- | --- |
-| `app/package.json` | `name: voidchart-planner`、`version: 0.3.0`、`main: main.js`、`scripts.start: electron .` |
+| `app/package.json` | `name: voidchart-planner`、`version: 0.4.0`、`main: main.js`、`scripts.start: electron .` |
 | `app/main.js` | 主进程：窗口/单实例/启动日志/Plan 目录/IPC 白名单/安全加固/关闭握手 + **同步 IPC（sync:status、sync:run）、启动自动同步、dataset:load 优先同步缓存** |
 | `app/sync/tlidb-sync.cjs` | 同步后端：索引页 + 27 星群页解析、校验、tree/cross 边分类、diff、userData 原子落盘、图标物化 |
 | `app/诊断.bat` | 启动诊断脚本：`--enable-logging=stderr` 启动 + 收集 `启动日志.txt` / `electron-stderr.log` / exit code |
@@ -280,6 +287,7 @@ node app/tools/desktop-verify.mjs --attach 9342   # 或连接已启动实例（�
 | `app/data/node-icons/` | **136 个节点圆形图标（webp 256×256，游戏内素材，随包内置、不联网）** |
 | `app/data/node-icons-by-node.json` | 节点 id → 图标文件名映射（1569 个节点，含 27 个起始节点） |
 | `app/data/node-icons-manifest.json` | 节点图标清单（文件名 + 字节数 + sha256） |
+| `app/data/items.json` | 异界物品静态数据（79 罗盘 + 12 星盘 + 15 探针；名称/稀有度/词条/图标内嵌 data URL；来源 tlidb `Compass` / `Probe` 页） |
 | `app/tools/build-app-dataset.mjs` | 从原型数据集生成桌面数据集（剔除会员积分 + 星群图标路径 + 调用 embed-node-icons） |
 | `app/tools/embed-node-icons.mjs` | 按 node-icons-by-node.json 给数据集逐节点写入 `ic`（幂等，可独立运行） |
 | `app/tools/tlidb-sync-cli.mjs` | 同步解析 CLI：`--fixtures` 离线校验 / `--live` 联网抓取 / `--out` 输出，退出码 0=与内置语义一致 |
@@ -290,3 +298,4 @@ node app/tools/desktop-verify.mjs --attach 9342   # 或连接已启动实例（�
 ---
 
 *本工具为玩家自制规划器，与游戏官方无关；数据版权归 tlidb 与原数据源所有。默认离线可用，仅「同步星图」功能会由主进程访问 tlidb.com 获取最新数据。*
+

@@ -49,6 +49,34 @@ function normalizeAlloc(list) {
   return out.sort((a, b) => a - b);
 }
 
+/** 异界配置（探针 1 格 + 罗盘/星盘 4 格），物品用 slug 记录；同物品不可重复放。 */
+function normalizeLoadout(value) {
+  const src = value && typeof value === 'object' ? value : {};
+  const probe = typeof src.probe === 'string' && src.probe ? src.probe : null;
+  const rawCompass = Array.isArray(src.compass) ? src.compass : [];
+  const compass = [null, null, null, null];
+  const seen = new Set();
+  for (let i = 0; i < 4; i++) {
+    const slug = rawCompass[i];
+    if (typeof slug !== 'string' || !slug || seen.has(slug)) continue;
+    seen.add(slug);
+    compass[i] = slug;
+  }
+  return { probe, compass };
+}
+
+function cloneLoadout(loadout) {
+  const l = normalizeLoadout(loadout);
+  return { probe: l.probe, compass: l.compass.slice() };
+}
+
+/** 策略可刷难度（多选，固定顺序） */
+const DIFFS = ['K7', 'K8', 'U8', '白深空', '红深空'];
+function normalizeDiffs(list) {
+  const set = new Set(Array.isArray(list) ? list : []);
+  return DIFFS.filter((d) => set.has(d));
+}
+
 /** 与主进程一致的方案名净化（只用于本地判重与提示） */
 function fileSafeName(raw) {
   let name = String(raw == null ? '' : raw).trim();
@@ -69,6 +97,8 @@ function serializePlan(plan) {
     createdAt: plan.createdAt || nowIso(),
     updatedAt: plan.updatedAt || nowIso(),
     note: plan.note || '',
+    loadout: normalizeLoadout(plan.loadout),
+    diffs: normalizeDiffs(plan.diffs),
   };
 }
 
@@ -85,6 +115,8 @@ function parsePlanData(data, fallbackName) {
     createdAt: data.createdAt || nowIso(),
     updatedAt: data.updatedAt || nowIso(),
     note: typeof data.note === 'string' ? data.note : '',
+    loadout: normalizeLoadout(data.loadout),
+    diffs: normalizeDiffs(data.diffs),
     error: null,
   };
 }
@@ -147,11 +179,13 @@ class PlanStore {
     this._emit();
   }
 
-  _makePlan(name, moment = 'deep', alloc = []) {
+  _makePlan(name, moment = 'deep', alloc = [], loadout, diffs) {
     return {
       name,
       moment: normalizeMoment(moment),
       alloc: normalizeAlloc(alloc),
+      loadout: normalizeLoadout(loadout),
+      diffs: normalizeDiffs(diffs),
       createdAt: nowIso(),
       updatedAt: nowIso(),
       note: '',
@@ -225,8 +259,8 @@ class PlanStore {
   }
 
   // ------------------------------------------------------------ 方案管理
-  create(name, moment = 'deep', alloc = []) {
-    const p = this._makePlan(this._uniqueName(name || `方案 ${this.plans.length + 1}`), moment, alloc);
+  create(name, moment = 'deep', alloc = [], loadout, diffs) {
+    const p = this._makePlan(this._uniqueName(name || `方案 ${this.plans.length + 1}`), moment, alloc, loadout, diffs);
     this.plans.push(p);
     this.activeName = p.name;
     this._persist(p);
@@ -272,7 +306,7 @@ class PlanStore {
   duplicate(name) {
     const p = this._find(name);
     if (!p) return null;
-    return this.create(`${p.name} 副本`, p.moment, p.alloc.slice());
+    return this.create(`${p.name} 副本`, p.moment, p.alloc.slice(), cloneLoadout(p.loadout), p.diffs.slice());
   }
 
   // ------------------------------------------------------------ 撤销 / 重做
@@ -282,7 +316,7 @@ class PlanStore {
   }
 
   snapshot(plan) {
-    return { alloc: plan.alloc.slice(), moment: plan.moment };
+    return { alloc: plan.alloc.slice(), moment: plan.moment, loadout: cloneLoadout(plan.loadout), diffs: plan.diffs.slice() };
   }
 
   record(plan) {
@@ -306,6 +340,8 @@ class PlanStore {
     const snap = h.undo.pop();
     plan.alloc = snap.alloc;
     plan.moment = snap.moment;
+    plan.loadout = cloneLoadout(snap.loadout);
+    plan.diffs = snap.diffs.slice();
     this._persist(plan);
     this._emit();
     return snap;
@@ -318,6 +354,8 @@ class PlanStore {
     const snap = h.redo.pop();
     plan.alloc = snap.alloc;
     plan.moment = snap.moment;
+    plan.loadout = cloneLoadout(snap.loadout);
+    plan.diffs = snap.diffs.slice();
     this._persist(plan);
     this._emit();
     return snap;
@@ -356,8 +394,32 @@ class PlanStore {
     return true;
   }
 
+  /** 更新异界配置（探针 / 4 个罗盘槽），一步撤销。 */
+  setLoadout(plan, loadout) {
+    const next = normalizeLoadout(loadout);
+    const prev = normalizeLoadout(plan.loadout);
+    if (prev.probe === next.probe && prev.compass.every((v, i) => v === next.compass[i])) return false;
+    this.record(plan);
+    plan.loadout = next;
+    this._persist(plan);
+    this._emit();
+    return true;
+  }
+
   setNote(plan, note) {
     plan.note = String(note || '').slice(0, 500);
+    this._persist(plan);
+    this._emit();
+    return true;
+  }
+
+  /** 更新「可刷难度」多选（固定顺序），一步撤销。 */
+  setDiffs(plan, diffs) {
+    const next = normalizeDiffs(diffs);
+    const prev = normalizeDiffs(plan.diffs);
+    if (prev.join('|') === next.join('|')) return false;
+    this.record(plan);
+    plan.diffs = next;
     this._persist(plan);
     this._emit();
     return true;
@@ -404,6 +466,8 @@ class PlanStore {
         existing.alloc = parsed.alloc;
         existing.moment = parsed.moment;
         existing.note = parsed.note;
+        existing.loadout = parsed.loadout;
+        existing.diffs = parsed.diffs;
         existing.createdAt = parsed.createdAt;
         existing.updatedAt = parsed.updatedAt;
         this.activeName = existing.name;
@@ -426,5 +490,5 @@ class PlanStore {
 }
 
   window.VCP = window.VCP || {};
-  window.VCP.store = { HISTORY_LIMIT, SEASON, normalizeAlloc, fileSafeName, serializePlan, parsePlanData, exportPayload, PlanStore };
+  window.VCP.store = { HISTORY_LIMIT, SEASON, DIFFS, normalizeAlloc, normalizeLoadout, normalizeDiffs, cloneLoadout, fileSafeName, serializePlan, parsePlanData, exportPayload, PlanStore };
 })();

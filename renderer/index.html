@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>虚空星图规划器 · 桌面版 v0.3.0（非官方）</title>
+  <title>虚空星图规划器 · 桌面版 v0.4.0（非官方）</title>
   <meta name="description" content="火炬之光：无限 国服 SS14 虚空星图加点规划器桌面版：27 星群总览、单群 Canvas 图标与加点、星辰池 92 / 主星池 4 双池、R1–R7 规则校验与 tlidb 星图同步。默认离线可用，仅同步时由主进程访问 tlidb.com。非官方。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
   <link rel="stylesheet" href="./css/style.css">
@@ -13,7 +13,7 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">✦</span>
       <div class="brand-text">
-        <h1>虚空星图规划器 <span class="tag">桌面版 v0.3.0</span></h1>
+        <h1>虚空星图规划器 <span class="tag">桌面版 v0.4.0</span></h1>
         <p>火炬之光：无限 · SS14「塔罗斯的困兽」· 数据集 <b id="dataset-version">—</b> · <b>非官方</b></p>
       </div>
     </div>
@@ -66,33 +66,52 @@
         <button type="button" class="btn" id="btn-open" title="Ctrl+O：打开 Plan 目录中的方案">打开</button>
         <button type="button" class="btn" id="btn-export" title="Ctrl+E：导出 JSON 到自选位置">导出 JSON</button>
         <button type="button" class="btn" id="btn-import">导入 JSON</button>
+        <button type="button" class="btn" id="btn-note" title="编辑当前方案的文字备注">备注</button>
         <span class="sep" aria-hidden="true"></span>
         <label class="field-label search-label" for="search-input">搜索节点
           <input type="search" id="search-input" placeholder="节点名 / 节点 id / 词条" autocomplete="off" spellcheck="false">
         </label>
         <span class="plan-meta" id="plan-meta">—</span>
         <span class="plan-meta save-state" id="save-state">—</span>
+        <div class="planbar-diffs" id="plan-diffs" title="本策略可刷难度（可多选）">
+          <span class="diff-title">可刷</span>
+          <div class="diff-grid">
+            <label class="diff-chip"><input type="checkbox" value="K7"><span>K7</span></label>
+            <label class="diff-chip"><input type="checkbox" value="K8"><span>K8</span></label>
+            <label class="diff-chip"><input type="checkbox" value="U8"><span>U8</span></label>
+            <label class="diff-chip"><input type="checkbox" value="白深空"><span>白深空</span></label>
+            <label class="diff-chip"><input type="checkbox" value="红深空"><span>红深空</span></label>
+          </div>
+        </div>
         <div class="search-results" id="search-results" hidden></div>
       </div>
 
       <div class="overview-head">
         <div>
           <h2>27 个天赋星群总览</h2>
-          <p>卡片显示游戏内星群图标、中文群名与「天赋 N」已加点数（没点也显示 0）；已用 / 可加 / 解锁时刻等明细见「切换为列表」。灰暗 = 当前时刻未解锁。点击卡片进入单群规划。</p>
+          <p>卡片显示游戏内星群图标、中文群名与「天赋 N」已加点数（没点也显示 0）；已用 / 可加 / 解锁时刻等明细见「切换为列表」。右侧竖排 1 个探针格 + 4 个罗盘格，点击可配置异界。灰暗 = 当前时刻未解锁。点击卡片进入单群规划。</p>
         </div>
         <div class="overview-actions">
           <button type="button" class="btn danger" id="btn-clear-talents" title="选择一个已加点的星群，清除它的全部天赋点">清除天赋…</button>
           <button type="button" class="btn ghost" id="btn-view-toggle">切换为列表</button>
         </div>
       </div>
-      <div class="group-grid" id="group-grid"></div>
-      <div class="group-table-wrap" id="group-table-wrap" hidden>
-        <table class="group-table">
-          <thead>
-            <tr><th>#</th><th>星群</th><th>解锁</th><th>已用 / 总数</th><th>节点</th><th>树边（cross）</th><th>max_depth</th><th></th></tr>
-          </thead>
-          <tbody id="group-table-body"></tbody>
-        </table>
+      <div class="overview-body">
+        <div class="overview-list">
+          <div class="group-grid" id="group-grid"></div>
+          <div class="group-table-wrap" id="group-table-wrap" hidden>
+            <table class="group-table">
+              <thead>
+                <tr><th>#</th><th>星群</th><th>解锁</th><th>已用 / 总数</th><th>节点</th><th>树边（cross）</th><th>max_depth</th><th></th></tr>
+              </thead>
+              <tbody id="group-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="loadout-panel" id="loadout-panel" aria-label="异界配置：探针与罗盘/星盘">
+          <div class="lo-head">异界配置</div>
+          <div class="lo-slots" id="loadout-slots"></div>
+        </aside>
       </div>
     </section>
 
@@ -167,6 +186,18 @@
     </form>
   </dialog>
 
+  <dialog class="dialog" id="note-dialog">
+    <form method="dialog" class="dialog-inner">
+      <h2>方案备注</h2>
+      <p class="muted">备注会随方案保存在 <code>Plan/&lt;方案名&gt;.json</code> 的 <code>note</code> 字段里，最多 500 字。</p>
+      <textarea id="note-text" rows="7" maxlength="500" placeholder="例如：这套适合 K8 / 白深空 刷通货，起手先点巨力再补迷城……"></textarea>
+      <menu class="dialog-actions">
+        <button class="btn" value="cancel">取消</button>
+        <button class="btn accent" value="ok" id="note-ok">保存备注</button>
+      </menu>
+    </form>
+  </dialog>
+
   <dialog class="dialog" id="clear-dialog">
     <form method="dialog" class="dialog-inner">
       <h2>清除星群天赋</h2>
@@ -175,6 +206,23 @@
       <menu class="dialog-actions"><button class="btn" value="close">关闭</button></menu>
     </form>
   </dialog>
+
+  <dialog class="dialog" id="item-dialog">
+    <form method="dialog" class="dialog-inner">
+      <h2 id="item-title">选择探针</h2>
+      <p class="muted" id="item-hint">鼠标停到物品上可查看词条效果。</p>
+      <div class="item-tabs" id="item-tabs"></div>
+      <div class="item-subtabs" id="item-subtabs" hidden></div>
+      <div class="item-grid" id="item-grid"></div>
+      <menu class="dialog-actions"><button class="btn" value="close">取消</button></menu>
+    </form>
+  </dialog>
+
+  <div class="item-tooltip" id="item-tooltip" hidden></div>
+  <div class="unload-pop" id="unload-pop" hidden>
+    <div class="up-name" id="unload-name">—</div>
+    <button type="button" class="btn danger" id="unload-btn">卸下</button>
+  </div>
 
   <dialog class="dialog" id="open-dialog">
     <form method="dialog" class="dialog-inner">
@@ -202,6 +250,8 @@
         <span>滚轮 / 拖拽 / 双击</span><span>缩放（0.12–4×）/ 平移 / 复位视图</span>
         <span>悬停节点</span><span>显示节点名、天赋效果（词条全文）与消耗，不需要点击；移开消失</span>
         <span>左键 / 右键</span><span>单击任意节点：自动补齐最短路径并点亮（连接）；再次单击 / 右键取消（断开，可能触发 R5 级联）</span>
+        <span>异界配置</span><span>右侧格子点击选择探针 / 罗盘 / 星盘；已填格子点击「卸下」</span>
+        <span>备注 / 可刷</span><span>方案栏「备注」写文字备注；「可刷」多选 K7 / K8 / U8 / 白深空 / 红深空</span>
         <span>Esc</span><span>返回 27 群总览</span>
         <span>+ / - / 0</span><span>画布缩放 / 复位</span>
       </div>

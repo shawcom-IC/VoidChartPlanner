@@ -3,7 +3,7 @@
 
   const { VoidChartRules, STAR_CAP, PRIME_CAP, RULE_TITLES, RULE_DESCRIPTIONS, momentLabel, DEEP } = window.VCP.rules;
   const { ChartRenderer, TYPE_STYLE } = window.VCP.render;
-  const { PlanStore, exportPayload, fileSafeName } = window.VCP.store;
+  const { PlanStore, exportPayload, fileSafeName, cloneLoadout } = window.VCP.store;
 
 /**
  * 虚空星图规划器 · 渲染进程主控（桌面版）
@@ -32,6 +32,11 @@ let currentGroup = -1;
 let viewMode = 'grid';
 let cardRefs = [];
 let bootError = null;
+let itemsData = null;
+let itemMap = new Map();
+let loadoutSlots = [];
+let pickerState = null;
+let unloadState = null;
 
 const el = {};
 function cacheEls() {
@@ -39,11 +44,14 @@ function cacheEls() {
     'dataset-version', 'star-text', 'star-fill', 'star-sub', 'prime-text', 'prime-fill', 'prime-sub',
     'moment-select', 'btn-rules', 'btn-help', 'btn-perf', 'disclaimer', 'plan-select',
     'btn-new', 'btn-rename', 'btn-clone', 'btn-delete', 'btn-undo', 'btn-redo',
-    'btn-save', 'btn-saveas', 'btn-open', 'btn-export', 'btn-import', 'plan-meta', 'save-state',
+    'btn-save', 'btn-saveas', 'btn-open', 'btn-export', 'btn-import', 'btn-note', 'plan-meta', 'save-state',
+    'note-dialog', 'note-text', 'note-ok', 'plan-diffs',
     'search-input', 'search-results', 'btn-view-toggle', 'group-grid', 'group-table-wrap',
     'group-table-body', 'btn-back', 'group-title', 'group-sub', 'group-stats', 'chart-wrap',
     'chart', 'group-hud', 'legend', 'lock-banner', 'tooltip', 'toasts', 'overview', 'group-view',
     'btn-clear-talents', 'btn-clear-group', 'clear-dialog', 'clear-list',
+    'loadout-panel', 'loadout-slots', 'item-dialog', 'item-title', 'item-tabs', 'item-subtabs',
+    'item-grid', 'item-tooltip', 'unload-pop', 'unload-name', 'unload-btn',
     'rules-dialog', 'rules-list', 'rules-validate', 'input-dialog', 'input-title', 'input-label',
     'input-value', 'input-form', 'input-ok', 'confirm-dialog', 'confirm-title', 'confirm-text',
     'open-dialog', 'open-list', 'open-refresh', 'hotkeys-dialog', 'perf', 'fatal',
@@ -143,6 +151,8 @@ function syncPoolsAndState() {
   updateUndoRedo();
   updateOverviewState();
   if (currentGroup >= 0) updateGroupView();
+  renderLoadout();
+  renderPlanTags();
   void pts;
 }
 
@@ -151,6 +161,30 @@ function updateUndoRedo() {
   if (!plan) return;
   el.btnUndo.disabled = !store.canUndo(plan.name);
   el.btnRedo.disabled = !store.canRedo(plan.name);
+}
+
+/** 方案栏附加状态：备注按钮高亮 + 可刷难度复选。 */
+function renderPlanTags() {
+  const plan = store && store.active;
+  if (el.planDiffs) {
+    const set = new Set((plan && plan.diffs) || []);
+    for (const cb of el.planDiffs.querySelectorAll('input[type="checkbox"]')) cb.checked = set.has(cb.value);
+  }
+  if (el.btnNote) {
+    const note = plan && plan.note ? plan.note.trim() : '';
+    el.btnNote.classList.toggle('has-note', Boolean(note));
+    el.btnNote.title = note ? `备注：${note.slice(0, 80)}${note.length > 80 ? '…' : ''}` : '编辑当前方案的文字备注';
+  }
+}
+
+function openNoteDialog() {
+  const plan = store.active;
+  if (!plan) return;
+  el.noteText.value = plan.note || '';
+  openModal(el.noteDialog);
+  setTimeout(() => {
+    el.noteText.focus();
+  }, 30);
 }
 
 function updatePlanBar() {
@@ -364,6 +398,245 @@ function setViewMode(mode) {
   el.groupTableWrap.hidden = mode !== 'table';
   el.btnViewToggle.textContent = mode === 'grid' ? '切换为列表' : '切换为卡片';
   if (mode === 'table') buildGroupTable();
+}
+
+// ------------------------------------------------------------------ 异界配置（探针 / 罗盘 / 星盘）
+const LOADOUT_DEFS = [
+  { kind: 'probe', index: -1, label: '探针' },
+  { kind: 'compass', index: 0, label: '罗盘 1' },
+  { kind: 'compass', index: 1, label: '罗盘 2' },
+  { kind: 'compass', index: 2, label: '罗盘 3' },
+  { kind: 'compass', index: 3, label: '罗盘 4' },
+];
+
+function qualityClass(quality) {
+  return quality === 2 ? 'q2' : quality === 3 ? 'q3' : quality === 100 ? 'q100' : '';
+}
+
+function emptyLoadout() {
+  return { probe: null, compass: [null, null, null, null] };
+}
+
+function currentLoadout() {
+  const plan = store && store.active;
+  return plan && plan.loadout ? plan.loadout : emptyLoadout();
+}
+
+function slotSlug(kind, index) {
+  const l = currentLoadout();
+  return kind === 'probe' ? l.probe || null : l.compass[index] || null;
+}
+
+function slotItem(kind, index) {
+  const slug = slotSlug(kind, index);
+  return slug ? itemMap.get(slug) || null : null;
+}
+
+function buildLoadoutPanel() {
+  if (!el.loadoutSlots) return;
+  loadoutSlots = [];
+  el.loadoutSlots.innerHTML = '';
+  if (!itemsData) {
+    el.loadoutSlots.innerHTML = '<div class="lo-empty">物品数据缺失</div>';
+    return;
+  }
+  for (const def of LOADOUT_DEFS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lo-slot';
+    b.dataset.kind = def.kind;
+    b.dataset.index = String(def.index);
+    b.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      hideItemTooltip();
+      const item = slotItem(def.kind, def.index);
+      if (item) openUnloadPopover(def.kind, def.index, b);
+      else openItemPicker(def.kind, def.index);
+    });
+    b.addEventListener('mouseenter', (ev) => {
+      const item = slotItem(def.kind, def.index);
+      if (item) showItemTooltip(item, ev);
+    });
+    b.addEventListener('mousemove', (ev) => {
+      if (el.itemTooltip && !el.itemTooltip.hidden) positionItemTooltip(ev);
+    });
+    b.addEventListener('mouseleave', hideItemTooltip);
+    loadoutSlots.push({ ...def, el: b });
+    el.loadoutSlots.appendChild(b);
+  }
+  renderLoadout();
+}
+
+function renderLoadout() {
+  if (!loadoutSlots.length) return;
+  const loadout = currentLoadout();
+  for (const s of loadoutSlots) {
+    const slug = s.kind === 'probe' ? loadout.probe : loadout.compass[s.index];
+    const item = slug ? itemMap.get(slug) || null : null;
+    s.el.classList.toggle('filled', Boolean(item));
+    s.el.classList.remove('q2', 'q3', 'q100');
+    if (item) {
+      s.el.classList.add(qualityClass(item.quality));
+      s.el.innerHTML = `<img class="lo-icon" src="${item.icon}" alt=""><span class="lo-name">${escapeHtml(item.name)}</span>`;
+      s.el.title = '';
+    } else {
+      s.el.innerHTML = `<span class="lo-slot-label">${escapeHtml(s.label)}</span><span class="lo-slot-plus">＋</span>`;
+      s.el.title = `点击选择${s.label}`;
+    }
+  }
+}
+
+function showItemTooltip(item, ev) {
+  if (!el.itemTooltip) return;
+  const rarity = item.rarity ? `<div class="it-rarity">${escapeHtml(item.rarity)}</div>` : '';
+  const effects = item.effects && item.effects.length ? item.effects.join('\n') : '暂无词条文本';
+  el.itemTooltip.innerHTML = `<h4>${escapeHtml(item.name)}</h4>${rarity}<div class="it-effects">${escapeHtml(effects)}</div>`;
+  el.itemTooltip.hidden = false;
+  positionItemTooltip(ev);
+}
+
+function positionItemTooltip(ev) {
+  if (!el.itemTooltip || el.itemTooltip.hidden) return;
+  const pad = 16;
+  const tt = el.itemTooltip;
+  const w = tt.offsetWidth;
+  const h = tt.offsetHeight;
+  let x = ev.clientX + pad;
+  let y = ev.clientY + pad;
+  if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = ev.clientY - h - pad;
+  tt.style.left = `${Math.max(8, x)}px`;
+  tt.style.top = `${Math.max(8, y)}px`;
+}
+
+function hideItemTooltip() {
+  if (el.itemTooltip) el.itemTooltip.hidden = true;
+}
+
+function hideUnloadPopover() {
+  unloadState = null;
+  if (el.unloadPop) el.unloadPop.hidden = true;
+}
+
+function openUnloadPopover(kind, index, slotEl) {
+  const item = slotItem(kind, index);
+  if (!item) return;
+  unloadState = { kind, index };
+  el.unloadName.textContent = item.name;
+  el.unloadPop.hidden = false;
+  const r = slotEl.getBoundingClientRect();
+  const w = el.unloadPop.offsetWidth || 220;
+  const h = el.unloadPop.offsetHeight || 42;
+  let left = r.left - w - 8;
+  if (left < 8) left = Math.min(window.innerWidth - w - 8, r.right + 8);
+  const top = Math.min(window.innerHeight - h - 8, Math.max(8, r.top + r.height / 2 - h / 2));
+  el.unloadPop.style.left = `${Math.max(8, left)}px`;
+  el.unloadPop.style.top = `${top}px`;
+}
+
+function doUnloadSlot() {
+  if (!unloadState) return;
+  const { kind, index } = unloadState;
+  const item = slotItem(kind, index);
+  const next = cloneLoadout(currentLoadout());
+  if (kind === 'probe') next.probe = null;
+  else next.compass[index] = null;
+  store.setLoadout(store.active, next);
+  hideUnloadPopover();
+  if (item) toast(`已卸下「${item.name}」`, 'info', '装备');
+}
+
+function openItemPicker(kind, index) {
+  if (!itemsData) {
+    toast('物品数据未加载，无法选择罗盘 / 探针', 'error', 'ERR');
+    return;
+  }
+  pickerState = {
+    kind,
+    index,
+    tab: kind === 'probe' ? 'profound' : 'compass',
+    rarity: '魔法',
+  };
+  el.itemTitle.textContent = kind === 'probe' ? '选择探针' : '选择罗盘 / 星盘';
+  hideItemTooltip();
+  el.itemDialog.appendChild(el.itemTooltip); // 物品提示随弹窗进顶层，避免被 modal 遮挡
+  renderItemPicker();
+  openModal(el.itemDialog);
+}
+
+function renderItemPicker() {
+  if (!pickerState) return;
+  const isProbe = pickerState.kind === 'probe';
+  const tabs = isProbe
+    ? [{ key: 'profound', label: '幽邃探针' }, { key: 'deep', label: '深空探针' }]
+    : [{ key: 'compass', label: '罗盘' }, { key: 'astrolabe', label: '星盘' }];
+  el.itemTabs.innerHTML = '';
+  for (const t of tabs) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `item-tab${pickerState.tab === t.key ? ' on' : ''}`;
+    b.textContent = t.label;
+    b.addEventListener('click', () => {
+      pickerState.tab = t.key;
+      renderItemPicker();
+    });
+    el.itemTabs.appendChild(b);
+  }
+
+  const showRarity = !isProbe && pickerState.tab === 'compass';
+  el.itemSubtabs.hidden = !showRarity;
+  el.itemSubtabs.innerHTML = '';
+  if (showRarity) {
+    for (const rarity of ['魔法', '稀有', '传奇']) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `item-tab${pickerState.rarity === rarity ? ' on' : ''}`;
+      b.textContent = rarity;
+      b.addEventListener('click', () => {
+        pickerState.rarity = rarity;
+        renderItemPicker();
+      });
+      el.itemSubtabs.appendChild(b);
+    }
+  }
+
+  let list = [];
+  if (isProbe) list = itemsData.items.filter((it) => it.kind === 'probe' && it.probeType === pickerState.tab);
+  else if (pickerState.tab === 'astrolabe') list = itemsData.items.filter((it) => it.kind === 'astrolabe');
+  else list = itemsData.items.filter((it) => it.kind === 'compass' && it.rarity === pickerState.rarity);
+
+  const used = new Set((currentLoadout().compass || []).filter(Boolean));
+  el.itemGrid.innerHTML = '';
+  for (const item of list) {
+    const usedIndex = pickerState.kind === 'compass' ? (currentLoadout().compass || []).indexOf(item.slug) : -1;
+    const isUsed = used.has(item.slug) && usedIndex >= 0;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `item-cell ${qualityClass(item.quality)}${isUsed ? ' used' : ''}`;
+    b.dataset.slug = item.slug;
+    if (isUsed) b.disabled = true;
+    const tag = isUsed ? `已放罗盘 ${usedIndex + 1}` : item.rarity || (item.kind === 'probe' ? (item.probeType === 'deep' ? '深空' : '幽邃') : '星盘');
+    b.innerHTML = `<img class="item-icon" src="${item.icon}" alt="" loading="lazy"><span class="item-cell-name">${escapeHtml(item.name)}</span><span class="item-cell-tag">${escapeHtml(tag)}</span>`;
+    b.addEventListener('mouseenter', (ev) => showItemTooltip(item, ev));
+    b.addEventListener('mousemove', (ev) => positionItemTooltip(ev));
+    b.addEventListener('mouseleave', hideItemTooltip);
+    b.addEventListener('click', () => selectPickerItem(item));
+    el.itemGrid.appendChild(b);
+  }
+}
+
+function selectPickerItem(item) {
+  if (!pickerState) return;
+  const plan = store.active;
+  const next = cloneLoadout(plan.loadout);
+  if (pickerState.kind === 'probe') next.probe = item.slug;
+  else next.compass[pickerState.index] = item.slug;
+  store.setLoadout(plan, next);
+  const where = pickerState.kind === 'probe' ? '探针' : `罗盘 ${pickerState.index + 1}`;
+  toast(`已装备「${item.name}」到${where}`, 'ok', '装备');
+  hideItemTooltip();
+  pickerState = null;
+  el.itemDialog.close();
 }
 
 // ------------------------------------------------------------------ 单群视图
@@ -792,7 +1065,7 @@ async function doImport() {
   });
   const removed = rules.pruneUnreachable(new Set(ids));
   if (removed.length) ids = ids.filter((id) => !removed.includes(id));
-  const plan = store.create(parsed.name, parsed.moment, ids);
+  const plan = store.create(parsed.name, parsed.moment, ids, parsed.loadout, parsed.diffs);
   toast(`已导入「${plan.name}」：${ids.length} 节点${removed.length ? `，跳过 ${removed.length} 个不连通节点` : ''}`, 'ok', 'IMPORT');
 }
 
@@ -800,7 +1073,7 @@ async function doSaveAs() {
   const plan = store.active;
   const name = await inputDialog('另存为', '新方案名', `${plan.name} 副本`);
   if (!name) return;
-  const p = store.create(name, plan.moment, plan.alloc.slice());
+  const p = store.create(name, plan.moment, plan.alloc.slice(), cloneLoadout(plan.loadout), plan.diffs.slice());
   const res = await store.flush();
   toast(res.state === 'error' ? `另存失败：${res.error}` : `已另存为「${p.name}」：${res.path}`, res.state === 'error' ? 'error' : 'ok', 'SAVEAS');
 }
@@ -1277,6 +1550,17 @@ function bindEvents() {
   el.btnOpen.addEventListener('click', openPlanDialog);
   el.btnExport.addEventListener('click', doExport);
   el.btnImport.addEventListener('click', doImport);
+  el.btnNote.addEventListener('click', openNoteDialog);
+  el.noteOk.addEventListener('click', () => {
+    store.setNote(store.active, el.noteText.value);
+    toast('备注已保存', 'ok', '备注');
+  });
+  el.planDiffs.addEventListener('change', (e) => {
+    const input = e.target;
+    if (!input || input.type !== 'checkbox') return;
+    const checked = [...el.planDiffs.querySelectorAll('input[type="checkbox"]:checked')].map((x) => x.value);
+    store.setDiffs(store.active, checked);
+  });
   el.btnViewToggle.addEventListener('click', () => setViewMode(viewMode === 'grid' ? 'table' : 'grid'));
 
   // 搜索
@@ -1294,6 +1578,22 @@ function bindEvents() {
   el.btnBack.addEventListener('click', closeGroup);
   el.btnClearGroup.addEventListener('click', onClearGroupClick);
   el.btnClearTalents.addEventListener('click', openClearDialog);
+  el.unloadBtn.addEventListener('click', doUnloadSlot);
+  el.itemDialog.addEventListener('close', () => {
+    pickerState = null;
+    hideItemTooltip();
+    if (el.itemTooltip.parentElement !== document.body) document.body.appendChild(el.itemTooltip);
+  });
+  document.addEventListener('click', (e) => {
+    if (el.unloadPop.hidden) return;
+    const slot = e.target.closest ? e.target.closest('.lo-slot') : null;
+    if (slot || el.unloadPop.contains(e.target)) return;
+    hideUnloadPopover();
+  });
+  window.addEventListener('resize', () => {
+    hideUnloadPopover();
+    hideItemTooltip();
+  });
   // 拖拽平移从节点上开始时，别让悬停提示停在原地
   el.chart.addEventListener('pointerdown', () => {
     el.tooltip.hidden = true;
@@ -1344,6 +1644,10 @@ function onKeydown(e) {
   const mod = e.ctrlKey || e.metaKey;
   const key = String(e.key || '').toLowerCase();
   if (e.key === 'Escape') {
+    if (!el.unloadPop.hidden) {
+      hideUnloadPopover();
+      return;
+    }
     if (el.searchResults && !el.searchResults.hidden) {
       el.searchResults.hidden = true;
       return;
@@ -1431,6 +1735,11 @@ function exposeDebugApi() {
     TYPE_STYLE,
     starCap: STAR_CAP,
     primeCap: PRIME_CAP,
+    items: () => itemsData,
+    itemBySlug: (slug) => itemMap.get(slug) || null,
+    get loadout() {
+      return cloneLoadout(currentLoadout());
+    },
     openGroup,
     closeGroup,
     toast,
@@ -1528,10 +1837,30 @@ async function boot() {
   await store.init();
   store.onChange(onStoreChange);
 
+  // 异界物品数据（罗盘/星盘/探针）：静态内置，与在线同步数据集互不影响
+  let itemsError = '';
+  try {
+    const itemsRes = await window.voidapi.loadItems();
+    if (itemsRes && itemsRes.ok && typeof itemsRes.text === 'string') {
+      const parsed = JSON.parse(itemsRes.text);
+      if (parsed && Array.isArray(parsed.items)) {
+        itemsData = parsed;
+        itemMap = new Map(parsed.items.map((it) => [it.slug, it]));
+      } else {
+        itemsError = '物品数据结构异常';
+      }
+    } else {
+      itemsError = (itemsRes && itemsRes.error) || '未返回物品数据';
+    }
+  } catch (err) {
+    itemsError = String((err && err.message) || err);
+  }
+
   datasetVersionBase = `${dataset.meta.dataset_version || '1.0.0'} · SS14 · ${dataset.nodes.length} 节点 / ${dataset.constellations.length} 星群`;
   updateDatasetVersion();
 
   buildOverview();
+  buildLoadoutPanel();
   setViewMode('grid');
   makeRenderer();
   bindEvents();
@@ -1545,6 +1874,7 @@ async function boot() {
   if (store.brokenFiles && store.brokenFiles.length) {
     toast(`Plan 目录有 ${store.brokenFiles.length} 个方案文件无法解析：${store.brokenFiles.map((b) => b.file).join('、')}`, 'warn', 'PLAN');
   }
+  if (itemsError) toast(`异界物品数据加载失败：${itemsError}`, 'warn', '装备');
   if (!store.planDir) toast('未能获取 Plan 目录路径，保存可能失败', 'error', 'ERR');
   if (info.planDirFallback) {
     toast(`exe 所在目录不可写，方案已回退保存到：${store.planDir}`, 'warn', 'PLAN');
